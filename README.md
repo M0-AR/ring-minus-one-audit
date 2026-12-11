@@ -2,7 +2,7 @@
 
 **A 75 KB hypervisor promised autonomous kernel repair. We executed the patches.**
 
-[**Interactive tour**](#what-is-inside) · [Business brief](docs/BUSINESS-BRIEF.md) · [Method](docs/METHOD.md) · [Full report](REPORT-A-Z.md) · [Evidence](site/evidence.html)
+[**Live site**](https://m0-ar.github.io/ring-minus-one-audit/preview.html) · [Business brief](docs/BUSINESS-BRIEF.md) · [Method](docs/METHOD.md) · [Full report](REPORT-A-Z.md) · [Evidence](site/evidence.html) · [What is inside](#what-is-inside)
 
 <sub>Independent audit of <code>alesha-pro/llm.asm</code> @ <code>4329d9d</code> · MIT · audit date 2026-12-10</sub>
 
