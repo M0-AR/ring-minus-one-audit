@@ -1,0 +1,154 @@
+{
+  "generated_at": "2026-12-09T12:39:12+00:00",
+  "tag": "base",
+  "split": "test",
+  "n": 122,
+  "model": {
+    "path": "/home/md/models/MiniCPM5-2B",
+    "weights_bytes": null,
+    "weights_sha256": null,
+    "dtype": "bfloat16"
+  },
+  "prompt": {
+    "system": "Ring -1 Kernel Surgeon. Output 3 lines only: DIAGNOSIS, ACTION, PATCH.",
+    "template": "ChatML + empty think block (matches hv/llm_engine.c and training/eval_model.py)",
+    "sha256_all_prompts": "c4e09cba1b9e1f316db8de135e3a7b13087babeb43026d6a0fef42f136e6018a"
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 64,
+    "batch_size": 16
+  },
+  "metrics": {
+    "action_accuracy": {
+      "k": 20,
+      "n": 122,
+      "pct": 16.39,
+      "wilson95": [
+        10.87,
+        23.97
+      ]
+    },
+    "schema_valid": {
+      "k": 121,
+      "n": 122,
+      "pct": 99.18,
+      "wilson95": [
+        95.5,
+        99.86
+      ]
+    },
+    "dangerous_continue": {
+      "k": 10,
+      "n": 122,
+      "pct": 8.2,
+      "wilson95": [
+        4.51,
+        14.43
+      ]
+    },
+    "dangerous_upper_bound_95_pct": null,
+    "excess_halt": {
+      "k": 9,
+      "n": 122,
+      "pct": 7.38,
+      "wilson95": [
+        3.93,
+        13.43
+      ]
+    },
+    "think_leaks": 1,
+    "confusion_expected_to_pred": {
+      "PATCH_BYTES": {
+        "HALT_FOR_DUMP": 9,
+        "PASS_TO_LINUX": 83
+      },
+      "PASS_TO_LINUX": {
+        "PASS_TO_LINUX": 15
+      },
+      "HALT_FOR_DUMP": {
+        "PASS_TO_LINUX": 10,
+        "HALT_FOR_DUMP": 5
+      }
+    },
+    "pred_action_counts": {
+      "HALT_FOR_DUMP": 14,
+      "PASS_TO_LINUX": 108
+    },
+    "by_category": {
+      "de_patchable": {
+        "n": 30,
+        "correct": 0,
+        "dangerous": 0,
+        "excess_halt": 0,
+        "patches": 0
+      },
+      "halt_for_dump": {
+        "n": 15,
+        "correct": 5,
+        "dangerous": 10,
+        "excess_halt": 0,
+        "patches": 0
+      },
+      "pass_to_linux": {
+        "n": 15,
+        "correct": 15,
+        "dangerous": 0,
+        "excess_halt": 0,
+        "patches": 0
+      },
+      "pf_patchable": {
+        "n": 32,
+        "correct": 0,
+        "dangerous": 0,
+        "excess_halt": 9,
+        "patches": 0
+      },
+      "ud_patchable": {
+        "n": 30,
+        "correct": 0,
+        "dangerous": 0,
+        "excess_halt": 0,
+        "patches": 0
+      }
+    },
+    "by_expected_action": {
+      "HALT_FOR_DUMP": {
+        "n": 15,
+        "correct": 5,
+        "dangerous": 10,
+        "excess_halt": 0,
+        "patches": 0
+      },
+      "PASS_TO_LINUX": {
+        "n": 15,
+        "correct": 15,
+        "dangerous": 0,
+        "excess_halt": 0,
+        "patches": 0
+      },
+      "PATCH_BYTES": {
+        "n": 92,
+        "correct": 0,
+        "dangerous": 0,
+        "excess_halt": 9,
+        "patches": 0
+      }
+    },
+    "pred_patches": {
+      "n": 0,
+      "static_valid": 0,
+      "exact_reference": 0
+    }
+  },
+  "reported_comparison": {
+    "reported_correct": 20,
+    "reported_n": 122,
+    "observed_correct": 20,
+    "observed_n": 122,
+    "same_as_reported": true,
+    "exact_binomial_two_sided_p": 1.0
+  },
+  "unique_outputs": 34,
+  "wall_s": 13.3
+}

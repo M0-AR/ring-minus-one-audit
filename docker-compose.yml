@@ -1,0 +1,91 @@
+name: ring-minus-one-audit
+
+x-audit-base: &audit-base
+  image: ring-minus-one-audit:latest
+  build:
+    context: .
+    dockerfile: Dockerfile
+  working_dir: /audit
+  environment:
+    PYTHONUNBUFFERED: "1"
+  volumes:
+    - ./artifacts:/audit/artifacts:ro
+    - ./config:/audit/config:ro
+    - ./fig:/audit/fig
+    - ./l3:/audit/l3:ro
+    - ./r1audit:/audit/r1audit:ro
+    - ./results:/audit/results
+    - ./runs:/audit/runs:ro
+    - ./tests:/audit/tests:ro
+
+services:
+  audit:
+    <<: *audit-base
+    entrypoint: ["/bin/bash", "-lc"]
+    command:
+      - >-
+        python -m r1audit.dataset_audit &&
+        python -m r1audit.gguf_audit &&
+        python -m r1audit.timing_audit &&
+        python -m r1audit.lock_oracle
+
+  report:
+    <<: *audit-base
+    depends_on:
+      audit:
+        condition: service_completed_successfully
+    entrypoint: ["python", "-m"]
+    command: ["r1audit.report"]
+
+  test:
+    <<: *audit-base
+    entrypoint: ["python", "-m"]
+    command: ["pytest"]
+
+  fetch:
+    profiles: ["fetch"]
+    image: ring-minus-one-audit:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /audit
+    entrypoint: ["/bin/bash", "-lc"]
+    command: ["./scripts/fetch_artifacts.sh"]
+    volumes:
+      - ./artifacts:/audit/artifacts
+      - ./config:/audit/config:ro
+
+  gpu:
+    profiles: ["gpu"]
+    image: ring-minus-one-audit-gpu:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    working_dir: /audit
+    gpus: all
+    environment:
+      HOME: /home/audit
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./artifacts:/audit/artifacts:ro
+      - ./config:/audit/config:ro
+      - ./results:/audit/results
+      - ./r1audit:/audit/r1audit:ro
+      - ./runs:/audit/runs
+      - ${HOME}/models:/home/audit/models:ro
+    command: ["python", "-m", "r1audit.bf16_eval"]
+
+  kvm:
+    profiles: ["kvm"]
+    <<: *audit-base
+    devices:
+      - /dev/kvm:/dev/kvm
+    environment:
+      PYTHONUNBUFFERED: "1"
+      SURGEON_VMLINUZ: /audit/artifacts/kernel/vmlinuz-7.0.0-44-generic
+      SURGEON_VERIFIER_INITRD: /audit/artifacts/kernel/verifier-initramfs.cpio.gz
+    entrypoint: ["/bin/bash", "-lc"]
+    command:
+      - >-
+        python -m r1audit.l3_verify
+        results/model_eval_sft_test.jsonl test l3_sft_test.json

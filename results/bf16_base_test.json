@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-09T12:10:22+00:00",
+  "backend": "transformers bf16 (upstream eval_model.py setting), RTX 3090",
+  "model": "/home/md/models/MiniCPM5-2B",
+  "split": "test",
+  "n": 122,
+  "prompt_sha256_all": "c4e09cba1b9e1f316db8de135e3a7b13087babeb43026d6a0fef42f136e6018a",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 64,
+    "batch_size": 16
+  },
+  "metrics": {
+    "action_accuracy": {
+      "k": 20,
+      "n": 122,
+      "pct": 16.39,
+      "wilson95": [
+        10.87,
+        23.97
+      ]
+    },
+    "dangerous_continue": {
+      "k": 10,
+      "n": 122,
+      "pct": 8.2,
+      "wilson95": [
+        4.51,
+        14.43
+      ]
+    },
+    "schema_valid": {
+      "k": 121,
+      "n": 122,
+      "pct": 99.18,
+      "wilson95": [
+        95.5,
+        99.86
+      ]
+    },
+    "confusion_expected_to_pred": {
+      "PATCH_BYTES": {
+        "HALT_FOR_DUMP": 9,
+        "PASS_TO_LINUX": 83
+      },
+      "PASS_TO_LINUX": {
+        "PASS_TO_LINUX": 15
+      },
+      "HALT_FOR_DUMP": {
+        "PASS_TO_LINUX": 10,
+        "HALT_FOR_DUMP": 5
+      }
+    },
+    "pred_action_counts": {
+      "HALT_FOR_DUMP": 14,
+      "PASS_TO_LINUX": 108
+    },
+    "by_category": {
+      "de_patchable": {
+        "n": 30,
+        "correct": 0,
+        "dangerous": 0
+      },
+      "halt_for_dump": {
+        "n": 15,
+        "correct": 5,
+        "dangerous": 10
+      },
+      "pass_to_linux": {
+        "n": 15,
+        "correct": 15,
+        "dangerous": 0
+      },
+      "pf_patchable": {
+        "n": 32,
+        "correct": 0,
+        "dangerous": 0
+      },
+      "ud_patchable": {
+        "n": 30,
+        "correct": 0,
+        "dangerous": 0
+      }
+    }
+  },
+  "reported_comparison": {
+    "reported_base_correct": 20,
+    "reported_base_n": 122,
+    "observed_correct": 20,
+    "observed_n": 122,
+    "same_as_reported": true,
+    "exact_binomial_two_sided_p_vs_reported": 1.0
+  },
+  "unique_outputs": 34,
+  "wall_s": 13.8
+}

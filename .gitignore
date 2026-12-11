@@ -1,0 +1,15 @@
+artifacts/
+runs/
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.sqlite
+.DS_Store
+l3/bench_mod/*.ko
+l3/bench_mod/*.o
+l3/bench_mod/.*.cmd
+l3/bench_mod/*.mod
+l3/bench_mod/*.mod.c
+l3/bench_mod/Module.symvers
+l3/bench_mod/modules.order

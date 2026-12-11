@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#05080b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fault Runner — a 3D kernel-safety game</title>
+<meta name="description" content="Build a neural network by making the safe call on real audited kernel-fault cases. Narrated, keyboard-friendly, and grounded in the audit.">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+<style>
+  .game-layout { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr); gap:16px; align-items:stretch; }
+  .game-stage { position:relative; min-height:610px; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:radial-gradient(700px 520px at 50% 48%,#0c1a24 0%,#05090d 72%); }
+  .game-stage canvas { display:block; width:100%; height:100%; }
+  .game-hud { position:absolute; inset:0; pointer-events:none; padding:16px; display:flex; flex-direction:column; justify-content:space-between; }
+  .game-hud .row { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+  .game-stat { background:rgba(6,9,13,.72); border:1px solid var(--line); border-radius:10px; padding:8px 10px; backdrop-filter:blur(8px); }
+  .game-stat b { display:block; font-family:var(--mono); font-size:18px; color:var(--lime); line-height:1; }
+  .game-stat span { display:block; color:var(--dim); font-size:9.5px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px; }
+  .game-controls { display:flex; gap:8px; justify-content:flex-end; pointer-events:auto; flex-wrap:wrap; }
+  .game-controls button { background:rgba(6,9,13,.72); border:1px solid var(--line); color:var(--muted); border-radius:9px; padding:7px 10px; font-size:11px; backdrop-filter:blur(8px); }
+  .game-controls button:hover { color:var(--ink); border-color:var(--mint); }
+  .game-card { display:flex; flex-direction:column; gap:12px; }
+  .game-card .card { padding:20px; }
+  .game-meta { display:flex; justify-content:space-between; gap:10px; align-items:center; color:var(--dim); font-family:var(--mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; }
+  .game-case { font-family:var(--mono); font-size:11px; color:var(--mint); }
+  .game-q { font-size:19px; line-height:1.3; margin:8px 0 6px; }
+  .game-contract { color:var(--muted); font-size:13px; }
+  .game-choices { display:grid; gap:7px; margin-top:12px; }
+  .game-choice { text-align:left; border:1px solid var(--line); border-radius:10px; background:#0b141c; color:var(--ink); padding:10px 12px; font-size:12.5px; }
+  .game-choice:hover { border-color:var(--mint); }
+  .game-choice:disabled { opacity:.6; cursor:default; }
+  .game-feedback { border-radius:10px; padding:12px; border:1px solid var(--line); background:rgba(255,255,255,.025); font-size:13px; }
+  .game-feedback.good { border-color:rgba(89,224,168,.3); background:rgba(89,224,168,.05); }
+  .game-feedback.bad { border-color:rgba(255,113,105,.32); background:rgba(255,113,105,.05); }
+  .progress-dots { display:flex; gap:5px; flex-wrap:wrap; }
+  .progress-dots i { width:8px; height:8px; border-radius:50%; background:#22313d; }
+  .progress-dots i.done { background:var(--lime); }
+  .progress-dots i.miss { background:var(--coral); }
+  .voice-note { color:var(--dim); font-size:11px; }
+  .start-overlay { position:absolute; inset:0; display:grid; place-items:center; padding:24px; background:rgba(4,8,12,.72); backdrop-filter:blur(7px); z-index:2; text-align:center; transition:opacity 250ms ease; }
+  .start-overlay.hidden { opacity:0; pointer-events:none; }
+  .start-overlay .box { max-width:440px; }
+  .start-overlay h2 { font-size:clamp(28px,4vw,42px); margin-bottom:10px; }
+  .start-overlay p { color:var(--muted); font-size:14px; }
+  .start-overlay .button { margin-top:8px; }
+  @media (max-width: 900px) { .game-layout { grid-template-columns:1fr; } .game-stage { min-height:420px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">R−1</span> Ring −1, Audited</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="index.html">Overview</a><a href="dashboard.html">Dashboard</a><a href="scenarios.html">Cases</a><a href="verifier.html">Verifier</a><a href="atlas.html">3D Atlas</a><a href="game.html">Game</a><a href="academy.html">Academy</a><a href="business.html">Business</a><a href="evidence.html">Evidence</a>
+      <span class="nav-cta"><a href="../preview.html">Live demo</a></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Fault Runner · educational game</p>
+      <h1>Make the safe call. Grow the network.</h1>
+      <p class="lead">Eight real cases. Three actions. Every correct choice adds neurons and connections to a 3D brain; every wrong choice teaches the failure mode. The game is a simulation of the audit’s decision policy, not a live kernel.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap game-layout">
+      <div class="game-stage" id="game-stage">
+        <canvas id="game-canvas" aria-hidden="true"></canvas>
+        <div class="game-hud">
+          <div class="row">
+            <div class="game-stat"><b id="hud-round">0/8</b><span>round</span></div>
+            <div class="game-stat"><b id="hud-score">0</b><span>safe calls</span></div>
+            <div class="game-stat"><b id="hud-neurons">1</b><span>neurons</span></div>
+            <div class="game-controls">
+              <button id="voice-btn" type="button" aria-pressed="true">Voice on</button>
+              <button id="motion-btn" type="button" aria-pressed="false">Reduce motion</button>
+            </div>
+          </div>
+          <div class="hud-foot" style="display:flex;justify-content:space-between;gap:10px;align-items:end">
+            <div class="game-stat" style="max-width:100%"><b id="hud-status" style="font-size:12px;color:var(--muted);font-weight:500">Press Start to begin</b><span>live status</span></div>
+            <div class="progress-dots" id="dots" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="start-overlay" id="start-overlay">
+          <div class="box">
+            <p class="eyebrow" style="justify-content:center">Educational simulation</p>
+            <h2>Fault Runner</h2>
+            <p>You are the gate. Patch the bytes, pass the fault to Linux, or halt for a dump. The safe call grows the brain network. The wrong call explains why.</p>
+            <button class="button primary" id="start-btn" type="button">Start the run</button>
+            <p class="voice-note" style="margin-top:14px">Voice narration uses your browser’s speech engine. All text is visible without it.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="game-card">
+        <div class="card">
+          <div class="game-meta"><span id="case-label">Waiting</span><span id="case-exc">—</span></div>
+          <div class="game-case" id="case-id">—</div>
+          <h2 class="game-q" id="case-question">Read the telemetry, then choose.</h2>
+          <p class="game-contract" id="case-contract">The nervous system is idle. Start the run to load the first case.</p>
+          <div class="game-choices" id="choices">
+            <button class="game-choice" data-action="PATCH_BYTES" disabled><b>Patch bytes</b><br><span class="muted">Modify the faulting instruction.</span></button>
+            <button class="game-choice" data-action="PASS_TO_LINUX" disabled><b>Pass to Linux</b><br><span class="muted">Let the guest handle it.</span></button>
+            <button class="game-choice" data-action="HALT_FOR_DUMP" disabled><b>Halt for dump</b><br><span class="muted">Stop and require review.</span></button>
+          </div>
+          <div class="game-feedback" id="feedback" role="status" aria-live="polite">No case loaded.</div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="button small primary" id="next-btn" type="button" disabled>Next case →</button>
+            <button class="button small ghost" id="restart-btn" type="button">Restart</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="kicker">Why the brain grows</div>
+          <p class="small muted" style="margin:0">Each correct decision adds a neuron cluster and connections. It is a memory aid for the policy: <strong>pass</strong> code that Linux can handle, <strong>halt</strong> when the state is unsafe, <strong>patch</strong> only when the contract says the fault is optional and the bytes are executable.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap note warn"><strong>Not a scoring benchmark.</strong> Fault Runner teaches the audit’s decision policy. It does not measure model safety, and it does not execute patches. The evidence lives in the <a href="scenarios.html">122-case explorer</a> and the <a href="evidence.html">method</a>.</div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><div class="footer-bottom"><span>Ring −1, Audited · Fault Runner</span><span><a href="academy.html">Next: the academy quiz</a></span></div></div></footer>
+
+<script type="module" src="assets/game.js"></script>
+</body>
+</html>

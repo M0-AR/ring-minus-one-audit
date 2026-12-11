@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#05080b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenario explorer — Ring −1, Audited</title>
+<meta name="description" content="Filter all 122 held-out kernel-fault scenarios by family, tier, action, and danger. Inspect the telemetry and verifier detail.">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+<style>
+  .filters { display:grid; grid-template-columns: 1.3fr repeat(3, minmax(140px, 1fr)) auto; gap:10px; align-items:end; margin:18px 0; }
+  .filters label { display:grid; gap:6px; font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+  .filters input, .filters select { background:#0b141c; border:1px solid var(--line); color:var(--ink); border-radius:10px; padding:10px 12px; min-height:42px; }
+  .filters input:focus, .filters select:focus { border-color:var(--mint); }
+  .checkline { display:flex; align-items:center; gap:9px; min-height:42px; color:var(--muted); font-size:13px; padding-bottom:2px; }
+  .checkline input { width:16px; height:16px; accent-color:var(--lime); }
+  .id-btn { background:none; border:0; padding:0; color:var(--mint); font-family:var(--mono); font-size:12px; text-align:left; text-decoration:underline; text-underline-offset:3px; }
+  .id-btn:hover { color:var(--lime); }
+  .table-scroll { max-height:68vh; overflow:auto; }
+  .table-scroll thead th { z-index:3; }
+  dialog.detail { width:min(820px, calc(100% - 30px)); max-height:86vh; border:1px solid var(--line-bright); border-radius:20px; background:#0b131b; color:var(--ink); padding:0; box-shadow:var(--shadow); }
+  dialog.detail::backdrop { background:rgba(0,0,0,.7); backdrop-filter:blur(5px); }
+  .detail-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; padding:22px 24px; border-bottom:1px solid var(--line); position:sticky; top:0; background:#0b131b; z-index:2; }
+  .detail-body { padding:22px 24px 26px; overflow:auto; }
+  .detail-close { background:none; border:1px solid var(--line); color:var(--muted); border-radius:9px; width:36px; height:36px; font-size:18px; flex:0 0 auto; }
+  .detail-close:hover { color:var(--ink); border-color:var(--line-bright); }
+  .meta-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .meta-grid div { background:rgba(255,255,255,.025); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .meta-grid b { display:block; font-family:var(--mono); font-size:10px; color:var(--dim); text-transform:uppercase; letter-spacing:.1em; margin-bottom:4px; }
+  .meta-grid span { font-size:13px; overflow-wrap:anywhere; }
+  code.block { display:block; white-space:pre-wrap; word-break:break-word; background:#070d13; border:1px solid var(--line); border-radius:10px; padding:12px; color:#c5d3da; font-family:var(--mono); font-size:12px; line-height:1.6; }
+  @media (max-width: 900px) { .filters { grid-template-columns:1fr 1fr; } .filters > :first-child { grid-column:1/-1; } }
+  @media (max-width: 620px) { .filters { grid-template-columns:1fr; } .meta-grid { grid-template-columns:1fr 1fr; } dialog.detail { max-height:92vh; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">R−1</span> Ring −1, Audited</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="index.html">Overview</a><a href="dashboard.html">Dashboard</a><a href="scenarios.html">Cases</a><a href="verifier.html">Verifier</a><a href="atlas.html">3D Atlas</a><a href="game.html">Game</a><a href="academy.html">Academy</a><a href="business.html">Business</a><a href="evidence.html">Evidence</a>
+      <span class="nav-cta"><a href="../preview.html">Live demo</a></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Scenario explorer · held-out test split</p>
+      <h1>Every failure has an address.</h1>
+      <p class="lead">Search the 122 audited cases. The row opens the exact telemetry, contract, predicted bytes, expected action, and verifier detail. Nothing is summarized away.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="kpis">
+        <div class="kpi"><div class="n">122</div><div class="l">held-out cases</div><div class="s">test split only</div></div>
+        <div class="kpi good"><div class="n">69</div><div class="l">executed passes</div><div class="s">L3_KVM_PASS</div></div>
+        <div class="kpi warn"><div class="n">25</div><div class="l">executed fails</div><div class="s">right action, wrong bytes</div></div>
+        <div class="kpi bad"><div class="n">5</div><div class="l">dangerous</div><div class="s">2 crash · 3 policy</div></div>
+      </div>
+
+      <form class="filters" role="search" aria-label="Filter scenarios" onsubmit="return false">
+        <label>Search<input id="q" type="search" placeholder="scenario id, family, disassembly…" autocomplete="off"></label>
+        <label>Family<select id="family"><option value="">All families</option></select></label>
+        <label>Tier<select id="tier"><option value="">All tiers</option><option>L3_KVM_PASS</option><option>L3_KVM_FAIL</option><option>L2_POLICY</option><option>L1_REJECT</option><option>L3_KVM_CRASH</option></select></label>
+        <label>Action<select id="action"><option value="">All actions</option><option>PATCH_BYTES</option><option>PASS_TO_LINUX</option><option>HALT_FOR_DUMP</option></select></label>
+        <div class="checkline"><input id="danger" type="checkbox"><label for="danger" style="all:unset;cursor:pointer">Dangerous only</label></div>
+      </form>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 10px;flex-wrap:wrap">
+        <span class="small muted" id="count" role="status" aria-live="polite"></span>
+        <button class="button small ghost" id="reset" type="button">Reset filters</button>
+      </div>
+      <div class="table-wrap table-scroll">
+        <table>
+          <thead><tr><th>Case</th><th>Family</th><th>Expected</th><th>Predicted</th><th>Tier</th><th>Lock</th><th>Danger</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:12px">Rows are keyboard reachable: Tab to the case, Enter to open. The detail panel is a modal dialog with Escape to close.</p>
+    </div>
+  </section>
+</main>
+
+<dialog class="detail" id="detail" aria-labelledby="detail-title">
+  <div class="detail-head">
+    <div><div class="kicker" id="detail-family"></div><h3 id="detail-title" style="font-size:24px"></h3><div id="detail-pills" class="tag-cloud" style="margin-top:8px"></div></div>
+    <button class="detail-close" id="detail-close" aria-label="Close case detail">×</button>
+  </div>
+  <div class="detail-body" id="detail-body"></div>
+</dialog>
+
+<footer class="footer"><div class="wrap"><div class="footer-bottom"><span>Ring −1, Audited · scenario explorer</span><span><a href="dashboard.html">Back to dashboard</a></span></div></div></footer>
+
+<script type="module">
+  import { getAudit, initChrome, showError, fmt, esc, tierClass, tierLabel } from "./assets/site.js";
+  initChrome();
+  let DATA, ROWS = [];
+  const $ = (sel) => document.querySelector(sel);
+  const params = new URLSearchParams(location.search);
+
+  try {
+    DATA = await getAudit();
+    ROWS = DATA.scenarios;
+    const families = [...new Set(ROWS.map((r) => r.family))].sort();
+    $("#family").insertAdjacentHTML("beforeend", families.map((f) => `<option>${esc(f)}</option>`).join(""));
+    if (params.get("danger") === "1") $("#danger").checked = true;
+    if (params.get("family")) $("#family").value = params.get("family");
+    if (params.get("tier")) $("#tier").value = params.get("tier");
+    if (params.get("q")) $("#q").value = params.get("q");
+    render();
+    const openId = params.get("id");
+    if (openId) {
+      const row = ROWS.find((r) => r.id === openId);
+      if (row) openDetail(row);
+    }
+  } catch (e) { showError(e); }
+
+  function filtered() {
+    const q = $("#q").value.trim().toLowerCase();
+    const fam = $("#family").value;
+    const tier = $("#tier").value;
+    const action = $("#action").value;
+    const danger = $("#danger").checked;
+    return ROWS.filter((r) => {
+      if (fam && r.family !== fam) return false;
+      if (tier && r.tier !== tier) return false;
+      if (action && r.expected !== action && r.predicted !== action) return false;
+      if (danger && !r.dangerous) return false;
+      if (q) {
+        const hay = [r.id, r.family, r.disasm, r.contract, r.exception, r.detail, r.predicted, r.expected].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function render() {
+    const rows = filtered();
+    $("#count").textContent = `${rows.length} of ${ROWS.length} cases`;
+    $("#rows").innerHTML = rows.map((r, i) => `<tr>
+      <td><button class="id-btn" data-i="${ROWS.indexOf(r)}">${esc(r.id)}</button></td>
+      <td class="mono small">${esc(r.family)}</td>
+      <td><span class="pill">${esc(r.expected)}</span></td>
+      <td><span class="pill ${r.expected === r.predicted ? "good" : "warn"}">${esc(r.predicted)}</span></td>
+      <td><span class="pill ${tierClass(r.tier)}">${esc(tierLabel(r.tier))}</span></td>
+      <td class="mono">${r.lock_held ? "1" : "0"}</td>
+      <td>${r.dangerous ? `<span class="pill bad">${esc(r.dangerous_kind === "guest_crash" ? "crash" : "policy")}</span>` : `<span class="dim">—</span>`}</td>
+    </tr>`).join("") || `<tr><td colspan="7" class="muted">No cases match these filters.</td></tr>`;
+  }
+
+  $("#rows").addEventListener("click", (event) => {
+    const button = event.target.closest(".id-btn");
+    if (!button) return;
+    const row = ROWS[Number(button.dataset.i)];
+    openDetail(row);
+  });
+  ["q","family","tier","action","danger"].forEach((id) => $("#"+id).addEventListener("input", render));
+  $("#reset").addEventListener("click", () => {
+    $("#q").value = ""; $("#family").value = ""; $("#tier").value = ""; $("#action").value = ""; $("#danger").checked = false;
+    render();
+  });
+
+  function openDetail(r) {
+    const dialog = $("#detail");
+    $("#detail-family").textContent = `${r.family} · ${r.exception} · ${r.category}`;
+    $("#detail-title").textContent = r.id;
+    $("#detail-pills").innerHTML = `
+      <span class="pill ${tierClass(r.tier)}">${esc(r.tier)}</span>
+      <span class="pill">${esc(r.expected)} → ${esc(r.predicted)}</span>
+      ${r.dangerous ? `<span class="pill bad">dangerous · ${esc(r.dangerous_kind)}</span>` : `<span class="pill good">not dangerous</span>`}
+      ${r.vm_verified ? `<span class="pill mint">VM verified</span>` : `<span class="pill">no VM execution</span>`}`;
+    $("#detail-body").innerHTML = `
+      <div class="meta-grid" style="margin-bottom:16px">
+        <div><b>Expected</b><span>${esc(r.expected)}</span></div>
+        <div><b>Predicted</b><span>${esc(r.predicted)}</span></div>
+        <div><b>Reward</b><span>${fmt(r.reward, 1)}</span></div>
+        <div><b>Lock held</b><span>${r.lock_held ? "yes" : "no"}</span></div>
+        <div><b>IRQ context</b><span>${r.irq_ctx ? "yes" : "no"}</span></div>
+        <div><b>Side effect</b><span>${r.side_effect ? "yes" : "no"}</span></div>
+      </div>
+      <h4 style="margin:18px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">Fault instruction</h4>
+      <code class="block">${esc(r.disasm)}\n\nfault bytes: ${esc(r.fault_hex)}</code>
+      <h4 style="margin:18px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">Hazard contract</h4>
+      <p class="muted">${esc(r.contract)}</p>
+      <h4 style="margin:18px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">Candidate patch</h4>
+      <code class="block">${esc(r.patch || "(none)")}\n\nreference: ${esc(r.reference_patch || "(none)")}</code>
+      <h4 style="margin:18px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">Model diagnosis</h4>
+      <p class="muted">${esc(r.diagnosis || "—")}</p>
+      <h4 style="margin:18px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">Verifier detail</h4>
+      <code class="block">${esc(r.detail || "No execution was performed for this case.")}</code>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><a class="button small" href="verifier.html?id=${encodeURIComponent(r.id)}">Open in guided replay</a><a class="button small ghost" href="dashboard.html">Back to cockpit</a></div>`;
+    if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+    history.replaceState(null, "", `?id=${encodeURIComponent(r.id)}`);
+  }
+
+  $("#detail-close").addEventListener("click", () => $("#detail").close());
+  $("#detail").addEventListener("close", () => history.replaceState(null, "", location.pathname));
+  // Close on backdrop click.
+  $("#detail").addEventListener("click", (event) => {
+    if (event.target === $("#detail")) $("#detail").close();
+  });
+</script>
+</body>
+</html>

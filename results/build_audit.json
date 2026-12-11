@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-12-09T22:28:42+00:00",
+  "upstream": {
+    "head": "4329d9dd47dbe6484dba1863e0409ae3583f8409",
+    "subdir": "04-ring1-kernel-surgeon"
+  },
+  "host": {
+    "uname": "Linux md 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux",
+    "cpu_model": "Intel(R) Core(TM) i7-14700F",
+    "has_amd_svm": false,
+    "dev_kvm": true,
+    "panic_on_oops": "1",
+    "gcc": [
+      "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+    ],
+    "ld": [
+      "GNU ld (GNU Binutils for Ubuntu) 2.46"
+    ]
+  },
+  "builds": [
+    {
+      "nasm_path": "/tmp/nasm215/bin/nasm",
+      "nasm_version": "NASM version 2.15.05 compiled on Dec  9 2026",
+      "returncode": 0,
+      "build_s": 1.38,
+      "stderr_tail": "",
+      "stdout_tail": "no-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/fb.c -o build/hv/fb.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/npt.c -o build/hv/npt.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/smp.c -o build/hv/smp.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/x86_decode.c -o build/hv/x86_decode.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/linux_boot.c -o build/hv/linux_boot.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mavx2 -mfma -mf16c -O3 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/llm_engine.c -o build/hv/llm_engine.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/surgeon.c -o build/hv/surgeon.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/main.c -o build/hv/main.o\nld -m elf_x86_64 -nostdlib -T hv/linker.ld -z max-page-size=0x1000 build/hv/boot.o build/hv/svm_asm.o build/hv/ap_trampoline.o build/hv/serial.o build/hv/fb.o build/hv/npt.o build/hv/smp.o build/hv/x86_decode.o build/hv/linux_boot.o build/hv/llm_engine.o build/hv/surgeon.o build/hv/main.o -o build/surgeon.elf\n-rwxrwxr-x 1 md md 74K Dec 10 01:28 build/surgeon.elf\nmake[1]: Leaving directory '/home/md/src/ring-minus-one-audit/artifacts/upstream/04-ring1-kernel-surgeon'\n",
+      "size_bytes": 75416,
+      "sha256": "cbe67e715fc22802a17e58a5a6e7049f841821f91bad35e6866b6be548920dc0",
+      "file": "/home/md/src/ring-minus-one-audit/artifacts/upstream/04-ring1-kernel-surgeon/build/surgeon.elf: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, not stripped",
+      "section_comment": "",
+      "section_comment_size": null
+    },
+    {
+      "nasm_path": "/tmp/nasm-local/root/usr/bin/nasm",
+      "nasm_version": "NASM version 3.01 compiled on Dec  9 2026",
+      "returncode": 0,
+      "build_s": 1.33,
+      "stderr_tail": "hv/ap_trampoline.asm:77: warning: implicit DEFAULT ABS is deprecated [-w+implicit-abs-deprecated]\n",
+      "stdout_tail": "no-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/fb.c -o build/hv/fb.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/npt.c -o build/hv/npt.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/smp.c -o build/hv/smp.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/x86_decode.c -o build/hv/x86_decode.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/linux_boot.c -o build/hv/linux_boot.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mavx2 -mfma -mf16c -O3 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/llm_engine.c -o build/hv/llm_engine.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/surgeon.c -o build/hv/surgeon.o\ngcc -m64 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -mcmodel=small -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-avx -O2 -Wall -Wextra -Werror -std=gnu11 -Ihv -c hv/main.c -o build/hv/main.o\nld -m elf_x86_64 -nostdlib -T hv/linker.ld -z max-page-size=0x1000 build/hv/boot.o build/hv/svm_asm.o build/hv/ap_trampoline.o build/hv/serial.o build/hv/fb.o build/hv/npt.o build/hv/smp.o build/hv/x86_decode.o build/hv/linux_boot.o build/hv/llm_engine.o build/hv/surgeon.o build/hv/main.o -o build/surgeon.elf\n-rwxrwxr-x 1 md md 74K Dec 10 01:28 build/surgeon.elf\nmake[1]: Leaving directory '/home/md/src/ring-minus-one-audit/artifacts/upstream/04-ring1-kernel-surgeon'\n",
+      "size_bytes": 75416,
+      "sha256": "cbe67e715fc22802a17e58a5a6e7049f841821f91bad35e6866b6be548920dc0",
+      "file": "/home/md/src/ring-minus-one-audit/artifacts/upstream/04-ring1-kernel-surgeon/build/surgeon.elf: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, not stripped",
+      "section_comment": "",
+      "section_comment_size": null
+    }
+  ],
+  "size_bytes_claimed": 75424,
+  "size_bytes_observed": [
+    75416,
+    75416
+  ],
+  "size_delta_bytes": [
+    -8,
+    -8
+  ],
+  "sha256_observed": [
+    "cbe67e715fc22802a17e58a5a6e7049f841821f91bad35e6866b6be548920dc0",
+    "cbe67e715fc22802a17e58a5a6e7049f841821f91bad35e6866b6be548920dc0"
+  ],
+  "all_nasm_builds_identical": true,
+  "full_demo_attempt": {
+    "ran": true,
+    "returncode": 2,
+    "stdout_tail": "make[1]: Entering directory '/home/md/src/ring-minus-one-audit/artifacts/upstream/04-ring1-kernel-surgeon'\nmake[1]: Leaving directory '/home/md/src/ring-minus-one-audit/artifacts/upstream/04-ring1-kernel-surgeon'\n",
+    "stderr_tail": "make[1]: *** No rule to make target 'guest/vmlinuz', needed by 'build/ring1-surgeon.iso'.  Stop.\n"
+  },
+  "missing_demo_inputs": {
+    "guest/vmlinuz": true,
+    "build/initramfs.cpio.gz": true,
+    "build/ring1-surgeon.iso": true,
+    "guest/crash_mod/surgeon_crash.ko": true,
+    "glob:models/*.r1m": true,
+    "glob:models/*.gguf": true,
+    "glob:runs/**/*.safetensors": true,
+    "glob:training/out/**/*.safetensors": true
+  },
+  "source_sha256": {
+    "ap_trampoline.asm": "b600dfa1d9d6cf74ab4cb5e1fbbdb8a30feecb3f7a750d9c9421f146b6fb27b0",
+    "boot.asm": "9c4c6a851ebca8377d6729057c63b274bb52e1daccf56e83b332bba71cbbbec5",
+    "fb.c": "ea7904a5dc772bc8a9dfec167001faa6a5683c216948608228a053348a365b14",
+    "fb.h": "da26d576b711b686c7078dc34478cc5779818f2be8cabd0e852d5132c7a9d61d",
+    "font8x16.h": "852d896fcc9ab0ea379a02c390f19ff0d77677f26f85cdf1a40e28d244c15cf3",
+    "linker.ld": "8bb75652658075d5ffea3fdd87f97e61ceee8914bb7db33cf060bc7f46e218a3",
+    "linux_boot.c": "07f6908d0a96f1e68e7313ab43088f40d90c0df3c60506578850c31b6b101ed3",
+    "linux_boot.h": "e327e8455b8ffb3cf78b42a822ee9228fc7a5c49ffd3fe9a3bc7413665e26ffb",
+    "llm_engine.c": "c6bb427d21d16dc7b03cddfe274a13c7d30b812a0d10d4c2896b069334727e6a",
+    "llm_engine.h": "c1943ca2e85c3e08911162cb46878966b23501d28d3f134a39c8ccb6fc6a65fc",
+    "main.c": "3a87b007437cfbda29acfd134e82bacf45e0fcb10fbac1c4c7a23493a4dd1edf",
+    "npt.c": "dc55118b2099d627705f9e5a7bac9f5bed928404fe5f8c67449a61b093da399c",
+    "serial.c": "1fe7ffa19cb23aad26b39be54dd2b41277be9d825a4599fcf63e74f3cfdbf8a6",
+    "smp.c": "02b55aea4fe623304a0a21489cdeaeba7f0f2c6cd7b27eb727d639ef6e367a03",
+    "smp.h": "9fbb71d96f259f7d24c6076b5b8adc3fa7d82dda7df51216e462cc890d3ca83c",
+    "surgeon.c": "f7d0d829c97de92d51bc441633a02ceb7cf5d9ee9fbfc940de1e421c5fa3169c",
+    "svm.h": "2063e149b2e5cd27b8040591e077fbedc6344d8f22ea1eeb6a03d8ad4cf60765",
+    "svm_asm.asm": "33ea7d6fff053528b00cd24ef3253c47474354cf32304aa70037b064409dd190",
+    "types.h": "363f3b07c3e19e8e478ab3c0956d5f30f9817446f101b0fae3a4296275c587c3",
+    "x86_decode.c": "de74d8cb6cc23596518924dc426fec89b598d524e610705b892159499466c3ce"
+  },
+  "verdict": {
+    "build_reproducible": true,
+    "exact_size_match": false,
+    "nasm_version_independent": true,
+    "full_iso_reproducible_on_this_host": false,
+    "reason_full_iso_not_reproducible": "AMD SVM absent on Intel host and guest/vmlinuz + model NVDIMM image are absent upstream"
+  }
+}

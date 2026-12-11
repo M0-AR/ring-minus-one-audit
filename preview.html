@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="site/assets/favicon.svg">
+<meta name="theme-color" content="#05080b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo — Ring −1, Audited</title>
+<meta name="description" content="A live, tabbed tour of the Ring −1 kernel-patching audit: dashboard, 122 cases, verifier, 3D atlas, game, academy, business brief, and evidence.">
+<link rel="canonical" href="preview.html">
+<link rel="stylesheet" href="site/assets/site.css">
+<script>document.documentElement.classList.remove("no-js");</script>
+</head>
+<body class="preview-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="preview.html"><span class="brand-mark">R−1</span> Ring −1, Audited</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="site/index.html">Overview</a><a href="site/dashboard.html">Dashboard</a><a href="site/scenarios.html">Cases</a><a href="site/verifier.html">Verifier</a><a href="site/atlas.html">3D Atlas</a><a href="site/game.html">Game</a><a href="site/academy.html">Academy</a><a href="site/business.html">Business</a><a href="site/evidence.html">Evidence</a>
+      <span class="nav-cta"><a href="preview.html" aria-current="page">Live demo</a></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero preview-hero">
+    <div class="wrap">
+      <p class="eyebrow">Live interactive demo · no install</p>
+      <h1>Walk the whole audit. Inside this page.</h1>
+      <p class="lead">Nine real screens, one shell. Switch tabs, filter cases, replay a verifier decision, orbit the 3D atlas, play the game, or take the quiz. Every number is generated from the audit’s results.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#demo">Launch the demo</a>
+        <a class="button" href="site/evidence.html">Method and limits</a>
+        <a class="button ghost" href="#screens">Browse all screens</a>
+      </div>
+      <p class="small muted" style="margin-top:18px">Browser simulation, not live kernel execution. The verifier replays recorded KVM outcomes; the atlas and game visualize the path and the taxonomy.</p>
+    </div>
+  </section>
+
+  <section class="demo-section" id="demo">
+    <div class="wrap">
+      <div class="demo-shell">
+        <div class="demo-topbar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="small dim">Interactive preview</span>
+          <div class="demo-toolbar">
+            <button type="button" id="reload-screen" title="Reload the active screen">Reload</button>
+            <a id="open-screen" href="site/index.html" target="_blank" rel="noopener">Open full screen ↗</a>
+          </div>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="Audit screens">
+          <button role="tab" id="tab-overview" aria-selected="true" aria-controls="demo-panel" tabindex="0">Overview</button>
+          <button role="tab" id="tab-dashboard" aria-selected="false" aria-controls="demo-panel" tabindex="-1">Dashboard</button>
+          <button role="tab" id="tab-cases" aria-selected="false" aria-controls="demo-panel" tabindex="-1">Cases</button>
+          <button role="tab" id="tab-verifier" aria-selected="false" aria-controls="demo-panel" tabindex="-1">Verifier</button>
+          <button role="tab" id="tab-atlas" aria-selected="false" aria-controls="demo-panel" tabindex="-1">3D Atlas</button>
+          <button role="tab" id="tab-game" aria-selected="false" aria-controls="demo-panel" tabindex="-1">Game</button>
+          <button role="tab" id="tab-academy" aria-selected="false" aria-controls="demo-panel" tabindex="-1">Academy</button>
+          <button role="tab" id="tab-business" aria-selected="false" aria-controls="demo-panel" tabindex="-1">Business</button>
+          <button role="tab" id="tab-evidence" aria-selected="false" aria-controls="demo-panel" tabindex="-1">Evidence</button>
+        </div>
+
+        <div class="browser-frame">
+          <div class="urlbar">
+            <span class="lock" aria-hidden="true">▣</span>
+            <span class="url" id="fake-url">https://ring-minus-one.example/site/index.html</span>
+            <span class="live">Preview</span>
+          </div>
+          <div class="demo-viewport" role="tabpanel" id="demo-panel" aria-labelledby="tab-overview" tabindex="0">
+            <iframe id="demo-frame" title="Overview — Ring −1, Audited" src="about:blank" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div class="demo-poster" id="demo-poster">
+              <img id="poster-img" src="site/assets/posters/overview.png" alt="Preview of the audit overview screen" width="1280" height="800" loading="lazy">
+              <div class="poster-copy">
+                <b id="poster-title">Overview</b>
+                <span id="poster-desc">The headline, provenance strip, and the nine-screen map.</span>
+                <div class="poster-actions">
+                  <button class="button primary small" type="button" id="launch-demo">Launch interactive demo</button>
+                  <a class="button small ghost" id="poster-open" href="site/index.html" target="_blank" rel="noopener">Open this screen ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-caption" aria-live="polite">
+            <span><b id="caption-title">Overview</b> — <span id="caption-text">The headline, provenance strip, and the nine-screen map.</span></span>
+            <a id="caption-open" href="site/index.html" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+
+        <noscript>
+          <div class="live-demo-fallback">
+            <p><strong>The interactive preview needs JavaScript.</strong></p>
+            <p>Every screen still works on its own, with no framework and no build step.</p>
+            <p><a class="button primary" href="site/index.html">Open the overview</a> <a class="button" href="site/dashboard.html">Dashboard</a> <a class="button" href="site/scenarios.html">Cases</a></p>
+          </div>
+        </noscript>
+      </div>
+      <p class="small dim" style="margin-top:12px">The preview iframe loads only the selected screen. Three.js pages may need a moment on first open. Use the reload button if a 3D scene does not start.</p>
+    </div>
+  </section>
+
+  <section class="section tight" id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">All screens</p><h2>Browse the product surface.</h2></div>
+        <p class="muted">Each card opens a real page. The demo above is a convenience shell, not a separate implementation.</p>
+      </div>
+      <div class="screen-grid">
+        <a class="screen-card" href="site/index.html"><b>Overview</b><span>The claim, the gap, the provenance, and the map.</span></a>
+        <a class="screen-card" href="site/dashboard.html"><b>Dashboard</b><span>Action vs execution, tier donut, families, dangerous cases.</span></a>
+        <a class="screen-card" href="site/scenarios.html"><b>Cases</b><span>Search 122 scenarios; open telemetry, disassembly, and patches.</span></a>
+        <a class="screen-card" href="site/verifier.html"><b>Verifier</b><span>Replay ten audited cases under the same policy gate.</span></a>
+        <a class="screen-card" href="site/atlas.html"><b>3D Atlas</b><span>One fault through intercept, model, policy, KVM, and gate.</span></a>
+        <a class="screen-card" href="site/game.html"><b>Fault Runner</b><span>Learn the taxonomy by choosing patch, pass, or halt.</span></a>
+        <a class="screen-card" href="site/academy.html"><b>Academy</b><span>Twelve ideas, from kernel basics to statistical bounds, plus a quiz.</span></a>
+        <a class="screen-card" href="site/business.html"><b>Business</b><span>Five dangerous outcomes, seven controls, a guarded pilot.</span></a>
+        <a class="screen-card" href="site/evidence.html"><b>Evidence</b><span>Claims, corrections, hashes, limits, and references.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="note"><strong>What is real:</strong> the artifact hashes, the 122 audited test rows, the recorded KVM outcomes, the policy decisions, the 5 dangerous cases, and the exact statistical bound.</div>
+        <div class="note warn"><strong>What is simulation:</strong> the browser does not boot a kernel. The verifier replays recorded outcomes; the atlas and game are explanatory 3D. No screen claims runtime execution.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bottom"><span>Ring −1, Audited · interactive preview</span><span><a href="site/evidence.html">Method</a> · <a href="site/business.html">Business</a> · <a href="site/academy.html">Academy</a></span></div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initChrome } from "./site/assets/site.js";
+  initChrome();
+
+  const screens = [
+    { id: "overview", label: "Overview", src: "site/index.html", poster: "site/assets/posters/overview.png", desc: "The headline, provenance strip, and the nine-screen map." },
+    { id: "dashboard", label: "Dashboard", src: "site/dashboard.html", poster: "site/assets/posters/dashboard.png", desc: "119/122 actions, 89/122 executions, and the 30-case gap." },
+    { id: "cases", label: "Cases", src: "site/scenarios.html", poster: "site/assets/posters/cases.png", desc: "Filter 122 audited scenarios; open any case for telemetry and patches." },
+    { id: "verifier", label: "Verifier", src: "site/verifier.html", poster: "site/assets/posters/verifier.png", desc: "Replay ten cases under the same policy the audit applies." },
+    { id: "atlas", label: "3D Atlas", src: "site/atlas.html", poster: "site/assets/posters/atlas.png", desc: "Follow one fault through interception, model, policy, KVM, and the gate." },
+    { id: "game", label: "Game", src: "site/game.html", poster: "site/assets/posters/game.png", desc: "Learn the failure taxonomy by choosing patch, pass, or halt." },
+    { id: "academy", label: "Academy", src: "site/academy.html", poster: "site/assets/posters/academy.png", desc: "Twelve concepts from kernel basics to statistical bounds, then a quiz." },
+    { id: "business", label: "Business", src: "site/business.html", poster: "site/assets/posters/business.png", desc: "Five dangerous outcomes, seven controls, and a guarded pilot." },
+    { id: "evidence", label: "Evidence", src: "site/evidence.html", poster: "site/assets/posters/evidence.png", desc: "Claims, corrections, hashes, limits, and primary references." },
+  ];
+
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const frame = document.getElementById("demo-frame");
+  const panel = document.getElementById("demo-panel");
+  const poster = document.getElementById("demo-poster");
+  const posterImg = document.getElementById("poster-img");
+  const posterTitle = document.getElementById("poster-title");
+  const posterDesc = document.getElementById("poster-desc");
+  const posterOpen = document.getElementById("poster-open");
+  const fakeUrl = document.getElementById("fake-url");
+  const captionTitle = document.getElementById("caption-title");
+  const captionText = document.getElementById("caption-text");
+  const captionOpen = document.getElementById("caption-open");
+  const openScreen = document.getElementById("open-screen");
+  const launch = document.getElementById("launch-demo");
+  let current = 0;
+  let launched = false;
+
+  function screenUrl(s) {
+    return "https://ring-minus-one.example/" + s.src;
+  }
+
+  function select(index, moveFocus = false) {
+    current = index;
+    const s = screens[index];
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    panel.setAttribute("aria-labelledby", "tab-" + s.id);
+    posterImg.src = s.poster;
+    posterImg.alt = "Preview of the " + s.label + " screen";
+    posterTitle.textContent = s.label;
+    posterDesc.textContent = s.desc;
+    posterOpen.href = s.src;
+    fakeUrl.textContent = screenUrl(s);
+    captionTitle.textContent = s.label;
+    captionText.textContent = s.desc;
+    captionOpen.href = s.src;
+    openScreen.href = s.src;
+    if (launched) {
+      frame.src = s.src;
+      frame.title = s.label + " — Ring −1, Audited";
+    }
+    if (moveFocus) tabs[index].focus();
+  }
+
+  function launchCurrent() {
+    launched = true;
+    const s = screens[current];
+    frame.src = s.src;
+    frame.title = s.label + " — Ring −1, Audited";
+    poster.classList.add("hidden");
+    frame.focus();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", (event) => {
+      let next = null;
+      if (event.key === "ArrowRight") next = (i + 1) % tabs.length;
+      if (event.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      select(next, true);
+    });
+  });
+
+  launch.addEventListener("click", launchCurrent);
+  document.getElementById("reload-screen").addEventListener("click", () => {
+    if (!launched) { launchCurrent(); return; }
+    frame.src = frame.src;
+  });
+
+  select(0);
+</script>
+</body>
+</html>

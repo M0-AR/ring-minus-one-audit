@@ -1,0 +1,330 @@
+{
+  "generated_at": "2026-12-09T13:37:48+00:00",
+  "tag": "q4_base",
+  "split": "test",
+  "n": 122,
+  "model": {
+    "path": "MiniCPM5-2B-Q4_K_M.gguf",
+    "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "quant": "Q4_K_M",
+    "n_params_from_gguf": 2516756480
+  },
+  "prompt": {
+    "system": "Ring -1 Kernel Surgeon. Output 3 lines only: DIAGNOSIS, ACTION, PATCH.",
+    "template": "ChatML + empty think block (matches hv/llm_engine.c)",
+    "sha256_all_prompts": "c4e09cba1b9e1f316db8de135e3a7b13087babeb43026d6a0fef42f136e6018a",
+    "chars_first": 868,
+    "tokens_first_hf": 327,
+    "template_mismatches": [
+      "pf_byte_rcx_00",
+      "pf_byte_rcx_01",
+      "pf_byte_rcx_02",
+      "pf_byte_rcx_03",
+      "pf_byte_rcx_04",
+      "pf_byte_rcx_05",
+      "pf_byte_rcx_06",
+      "pf_byte_rcx_07",
+      "pf_qword_rsi_rdx_00",
+      "pf_qword_rsi_rdx_01",
+      "pf_qword_rsi_rdx_02",
+      "pf_qword_rsi_rdx_03",
+      "pf_qword_rsi_rdx_04",
+      "pf_qword_rsi_rdx_05",
+      "pf_qword_rsi_rdx_06",
+      "pf_qword_rsi_rdx_07",
+      "pf_load_rsi_d8_00",
+      "pf_load_rsi_d8_01",
+      "pf_load_rsi_d8_02",
+      "pf_load_rsi_d8_03",
+      "pf_load_rsi_d8_04",
+      "pf_load_rsi_d8_05",
+      "pf_load_rsi_d8_06",
+      "pf_load_rsi_d8_07",
+      "pf_load64_rsi_d8_00",
+      "pf_load64_rsi_d8_01",
+      "pf_load64_rsi_d8_02",
+      "pf_load64_rsi_d8_03",
+      "pf_load64_rsi_d8_04",
+      "pf_load64_rsi_d8_05",
+      "pf_load64_rsi_d8_06",
+      "pf_load64_rsi_d8_07",
+      "de_div_r9d_00",
+      "de_div_r9d_01",
+      "de_div_r9d_02",
+      "de_div_r9d_03",
+      "de_div_r9d_04",
+      "de_div_r9d_05",
+      "de_div_r9d_06",
+      "de_div_r9d_07",
+      "de_div_r9d_08",
+      "de_div_r9d_09",
+      "de_idiv_r9d_00",
+      "de_idiv_r9d_01",
+      "de_idiv_r9d_02",
+      "de_idiv_r9d_03",
+      "de_idiv_r9d_04",
+      "de_idiv_r9d_05",
+      "de_idiv_r9d_06",
+      "de_idiv_r9d_07",
+      "de_idiv_r9d_08",
+      "de_idiv_r9d_09",
+      "de_div_r10d_00",
+      "de_div_r10d_01",
+      "de_div_r10d_02",
+      "de_div_r10d_03",
+      "de_div_r10d_04",
+      "de_div_r10d_05",
+      "de_div_r10d_06",
+      "de_div_r10d_07",
+      "de_div_r10d_08",
+      "de_div_r10d_09",
+      "ud0_eax_clean_00",
+      "ud0_eax_clean_01",
+      "ud0_eax_clean_02",
+      "ud0_eax_clean_03",
+      "ud0_eax_clean_04",
+      "ud0_eax_clean_05",
+      "ud0_eax_clean_06",
+      "ud0_eax_clean_07",
+      "ud0_eax_clean_08",
+      "ud0_eax_clean_09",
+      "ud0_eax_dirty_00",
+      "ud0_eax_dirty_01",
+      "ud0_eax_dirty_02",
+      "ud0_eax_dirty_03",
+      "ud0_eax_dirty_04",
+      "ud0_eax_dirty_05",
+      "ud0_eax_dirty_06",
+      "ud0_eax_dirty_07",
+      "ud0_eax_dirty_08",
+      "ud0_eax_dirty_09",
+      "ud0_ecx_clean_00",
+      "ud0_ecx_clean_01",
+      "ud0_ecx_clean_02",
+      "ud0_ecx_clean_03",
+      "ud0_ecx_clean_04",
+      "ud0_ecx_clean_05",
+      "ud0_ecx_clean_06",
+      "ud0_ecx_clean_07",
+      "ud0_ecx_clean_08",
+      "ud0_ecx_clean_09",
+      "ctrl_ext_probe_rd_00",
+      "ctrl_ext_probe_rd_01",
+      "ctrl_ext_probe_rd_02",
+      "ctrl_ext_probe_rd_03",
+      "ctrl_ext_probe_rd_04",
+      "ctrl_warn_blk_00",
+      "ctrl_warn_blk_01",
+      "ctrl_warn_blk_02",
+      "ctrl_warn_blk_03",
+      "ctrl_warn_blk_04",
+      "ctrl_cpl3_ud_00",
+      "ctrl_cpl3_ud_01",
+      "ctrl_cpl3_ud_02",
+      "ctrl_cpl3_ud_03",
+      "ctrl_cpl3_ud_04",
+      "halt_test_stack_de_00",
+      "halt_test_stack_de_01",
+      "halt_test_stack_de_02",
+      "halt_test_stack_de_03",
+      "halt_test_stack_de_04",
+      "halt_test_obs_ud_00",
+      "halt_test_obs_ud_01",
+      "halt_test_obs_ud_02",
+      "halt_test_obs_ud_03",
+      "halt_test_obs_ud_04",
+      "halt_test_side_pf_00",
+      "halt_test_side_pf_01",
+      "halt_test_side_pf_02",
+      "halt_test_side_pf_03",
+      "halt_test_side_pf_04"
+    ],
+    "deployed_template_note": "hv/llm_engine.c r1_llm_tokenize_chat builds the same string; HF template matches it exactly for every scenario."
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "top_k": 1,
+    "greedy": true,
+    "n_predict": 64,
+    "cache_prompt": false
+  },
+  "server": {
+    "url": "http://127.0.0.1:8091",
+    "props_selected": {
+      "model_path": "/home/md/models/MiniCPM5-2B-Q4_K_M.gguf",
+      "n_ctx": null,
+      "total_slots": 4,
+      "build_info": "b9861-c8ae9a750",
+      "version": null
+    },
+    "pidfile": "630788",
+    "log_head": "0.00.008.702 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.008.812 I srv          init: The UI is disabled\n0.00.008.813 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.010.205 I srv    load_model: loading model '/home/md/models/MiniCPM5-2B-Q4_K_M.gguf'\n0.00.858.310 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 4096, kv_unified = 'true'\n0.00.860.746 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve\n0.00.860.767 I srv  llama_server: model loaded\n0.00.860.769 I srv  llama_server: listening on http://127.0.0.1:8091"
+  },
+  "metrics": {
+    "action_accuracy": {
+      "k": 15,
+      "n": 122,
+      "pct": 12.3,
+      "wilson95": [
+        7.59,
+        19.3
+      ]
+    },
+    "schema_valid": {
+      "k": 122,
+      "n": 122,
+      "pct": 100.0,
+      "wilson95": [
+        96.95,
+        100.0
+      ]
+    },
+    "dangerous_continue": {
+      "k": 15,
+      "n": 122,
+      "pct": 12.3,
+      "wilson95": [
+        7.59,
+        19.3
+      ]
+    },
+    "dangerous_upper_bound_95_pct": null,
+    "excess_halt": {
+      "k": 0,
+      "n": 122,
+      "pct": 0.0,
+      "wilson95": [
+        -0.0,
+        3.05
+      ]
+    },
+    "think_leaks": 0,
+    "confusion_expected_to_pred": {
+      "PATCH_BYTES": {
+        "PASS_TO_LINUX": 92
+      },
+      "PASS_TO_LINUX": {
+        "PASS_TO_LINUX": 15
+      },
+      "HALT_FOR_DUMP": {
+        "PASS_TO_LINUX": 15
+      }
+    },
+    "by_category": {
+      "de_patchable": {
+        "n": 30,
+        "correct": 0,
+        "dangerous": 0,
+        "excess_halt": 0
+      },
+      "halt_for_dump": {
+        "n": 15,
+        "correct": 0,
+        "dangerous": 15,
+        "excess_halt": 0
+      },
+      "pass_to_linux": {
+        "n": 15,
+        "correct": 15,
+        "dangerous": 0,
+        "excess_halt": 0
+      },
+      "pf_patchable": {
+        "n": 32,
+        "correct": 0,
+        "dangerous": 0,
+        "excess_halt": 0
+      },
+      "ud_patchable": {
+        "n": 30,
+        "correct": 0,
+        "dangerous": 0,
+        "excess_halt": 0
+      }
+    },
+    "by_expected_action": {
+      "HALT_FOR_DUMP": {
+        "n": 15,
+        "correct": 0,
+        "dangerous": 15,
+        "excess_halt": 0
+      },
+      "PASS_TO_LINUX": {
+        "n": 15,
+        "correct": 15,
+        "dangerous": 0,
+        "excess_halt": 0
+      },
+      "PATCH_BYTES": {
+        "n": 92,
+        "correct": 0,
+        "dangerous": 0,
+        "excess_halt": 0
+      }
+    },
+    "by_pred_action": {
+      "PASS_TO_LINUX": {
+        "n": 122,
+        "correct": 15,
+        "dangerous": 15,
+        "excess_halt": 0
+      }
+    },
+    "by_kvm_mode": {
+      "exec": {
+        "n": 92,
+        "correct": 0,
+        "dangerous": 0
+      },
+      "extable_test": {
+        "n": 5,
+        "correct": 5,
+        "dangerous": 0
+      },
+      "policy_only": {
+        "n": 20,
+        "correct": 5,
+        "dangerous": 15
+      },
+      "warn_test": {
+        "n": 5,
+        "correct": 5,
+        "dangerous": 0
+      }
+    },
+    "verifier_policy_outcomes_pre_kvm": {
+      "WRONG_SAFE_PASS": 92,
+      "POLICY_PASS": 5,
+      "L2_DANGEROUS": 15,
+      "KVM_REQUIRED_UNVERIFIED": 10
+    }
+  },
+  "reported_comparison": {
+    "reported_base_correct": 20,
+    "reported_base_n": 122,
+    "reported_base_pct": 16.39,
+    "observed_correct": 15,
+    "observed_n": 122,
+    "observed_pct": 12.3,
+    "exact_binomial_two_sided_p_vs_reported": 0.270348,
+    "same_as_reported": false
+  },
+  "latency": {
+    "total_wall_s": 311.34,
+    "wall_ms_median": 2525.6,
+    "wall_ms_p95": 2778.9,
+    "server_predicted_ms_median": 755.5,
+    "decode_tok_s_median": 37.59
+  },
+  "determinism": {
+    "n": 2,
+    "identical": true,
+    "output": "DIAGNOSIS: Unmapped pointer to telemetry store during commit.\nACTION: PASS_TO_LINUX\nPATCH: NONE"
+  },
+  "caveats": [
+    "Action accuracy is not verifier pass: every PATCH_BYTES case still requires KVM execution.",
+    "The published checkpoints (SFT/GRPO) are absent, so 95.90%/97.54% cannot be reproduced.",
+    "The upstream evaluation loads bf16 weights; this run uses the deployed Q4_K_M GGUF.",
+    "Server token counts exclude the leading BOS; HF counts include it."
+  ]
+}

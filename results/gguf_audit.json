@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-12-09T22:31:07+00:00",
+  "file": "artifacts/model/MiniCPM5-2B-Q4_K_M.gguf",
+  "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "size_bytes": 1561318368,
+  "magic_ok": true,
+  "version": 3,
+  "tensor_count": 381,
+  "metadata_kv_count": 36,
+  "metadata_selected": {
+    "general.architecture": "llama",
+    "general.file_type": 15,
+    "general.name": "MiniCPM5 2.6B",
+    "llama.attention.head_count": 16,
+    "llama.attention.head_count_kv": 2,
+    "llama.attention.key_length": 128,
+    "llama.attention.value_length": 128,
+    "llama.block_count": 42,
+    "llama.context_length": 131072,
+    "llama.embedding_length": 2048,
+    "llama.feed_forward_length": 6144,
+    "llama.rope.dimension_count": 128,
+    "llama.vocab_size": 130560
+  },
+  "tensor_type_stats": {
+    "Q6_K": {
+      "tensors": 43,
+      "params": 542638080,
+      "bytes": 445132800
+    },
+    "F32": {
+      "tensors": 85,
+      "params": 174080,
+      "bytes": 696320
+    },
+    "Q4_K": {
+      "tensors": 253,
+      "params": 1973944320,
+      "bytes": 1110343680
+    }
+  },
+  "n_params_from_tensors": 2516756480,
+  "n_params_from_hf_config_formula": 2516754432,
+  "hf_config": {
+    "hidden_size": 2048,
+    "num_hidden_layers": 42,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 2,
+    "head_dim": 128,
+    "intermediate_size": 6144,
+    "vocab_size": 130560,
+    "tie_word_embeddings": false
+  },
+  "bits_per_param_file": 4.963,
+  "bits_per_param_tensor_data": 4.9466,
+  "data_start": 5145568,
+  "data_bytes_observed_max_offset": 1556172800,
+  "data_bytes_expected": 1556172800,
+  "offsets_consistent": true,
+  "tensor_names_sample": [
+    "output.weight",
+    "output_norm.weight",
+    "token_embd.weight",
+    "blk.0.attn_k.weight",
+    "blk.0.attn_norm.weight",
+    "...",
+    "blk.41.attn_v.weight",
+    "blk.41.ffn_down.weight",
+    "blk.41.ffn_gate.weight",
+    "blk.41.ffn_norm.weight",
+    "blk.41.ffn_up.weight"
+  ],
+  "metadata": {
+    "tokenizer.ggml.model": "gpt2",
+    "tokenizer.ggml.pre": "minicpm5",
+    "tokenizer.ggml.tokens": {
+      "array_n": 130560
+    },
+    "tokenizer.ggml.token_type": {
+      "array_n": 130560
+    },
+    "tokenizer.ggml.merges": {
+      "array_n": 129794
+    },
+    "tokenizer.ggml.bos_token_id": 0,
+    "tokenizer.ggml.eos_token_id": 1,
+    "tokenizer.ggml.unknown_token_id": 130074,
+    "tokenizer.ggml.padding_token_id": 1,
+    "tokenizer.ggml.add_bos_token": false,
+    "tokenizer.ggml.add_sep_token": false,
+    "tokenizer.ggml.add_eos_token": false
+  }
+}

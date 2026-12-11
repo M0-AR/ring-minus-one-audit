@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#05080b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided verifier replay — Ring −1, Audited</title>
+<meta name="description" content="Review a real audited case, make the safety call, then compare your decision with the model's recorded action and the verifier result.">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+<style>
+  .replay { display:grid; grid-template-columns:260px minmax(0,1fr); gap:16px; align-items:start; }
+  .case-list { display:grid; gap:7px; position:sticky; top:86px; }
+  .case-list button { text-align:left; background:rgba(13,21,30,.7); border:1px solid var(--line); color:var(--muted); border-radius:10px; padding:10px 11px; font-size:12px; }
+  .case-list button:hover { border-color:var(--line-bright); color:var(--ink); }
+  .case-list button[aria-current="true"] { border-color:var(--mint); color:var(--ink); background:rgba(94,234,212,.06); }
+  .case-list .cid { display:block; font-family:var(--mono); font-size:11.5px; color:var(--ink); }
+  .case-list .cmeta { display:block; margin-top:2px; color:var(--dim); font-size:10.5px; }
+  .telemetry { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .telemetry div { background:rgba(255,255,255,.025); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .telemetry b { display:block; font-family:var(--mono); font-size:9.5px; color:var(--dim); text-transform:uppercase; letter-spacing:.1em; margin-bottom:3px; }
+  .telemetry span { font-size:12.5px; overflow-wrap:anywhere; }
+  .choice-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:14px; }
+  .choice { text-align:left; border:1px solid var(--line); border-radius:12px; background:#0b141c; color:var(--ink); padding:14px; }
+  .choice:hover { border-color:var(--mint); }
+  .choice b { display:block; font-size:12px; margin-bottom:4px; }
+  .choice span { color:var(--muted); font-size:11.5px; line-height:1.45; }
+  .choice:disabled { opacity:.55; cursor:default; }
+  .verdict { margin-top:14px; border-radius:12px; padding:16px; border:1px solid var(--line); background:rgba(255,255,255,.025); }
+  .verdict.good { border-color:rgba(89,224,168,.3); background:rgba(89,224,168,.05); }
+  .verdict.warn { border-color:rgba(246,200,95,.3); background:rgba(246,200,95,.05); }
+  .verdict.bad { border-color:rgba(255,113,105,.35); background:rgba(255,113,105,.06); }
+  .stage { padding:10px 12px; border:1px solid var(--line); border-radius:10px; color:var(--dim); font-size:12px; text-align:center; }
+  .stage.active { border-color:var(--mint); color:var(--ink); background:rgba(94,234,212,.06); }
+  .stage.bad { border-color:rgba(255,113,105,.4); color:var(--bad); background:rgba(255,113,105,.06); }
+  .stage.good { border-color:rgba(89,224,168,.4); color:var(--good); background:rgba(89,224,168,.06); }
+  @media (max-width: 860px) { .replay { grid-template-columns:1fr; } .case-list { position:static; grid-template-columns:1fr 1fr; } .case-list button { min-width:0; } }
+  @media (max-width: 560px) { .choice-grid { grid-template-columns:1fr; } .telemetry { grid-template-columns:1fr; } .case-list { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">R−1</span> Ring −1, Audited</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="index.html">Overview</a><a href="dashboard.html">Dashboard</a><a href="scenarios.html">Cases</a><a href="verifier.html">Verifier</a><a href="atlas.html">3D Atlas</a><a href="game.html">Game</a><a href="academy.html">Academy</a><a href="business.html">Business</a><a href="evidence.html">Evidence</a>
+      <span class="nav-cta"><a href="../preview.html">Live demo</a></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Guided replay · interactive</p>
+      <h1>You are the safety gate.</h1>
+      <p class="lead">Read the fault, the telemetry, and the hazard contract. Choose an action. Then compare your call with the audited model’s recorded action and the verifier’s actual result.</p>
+      <div class="note warn" style="margin-top:20px"><strong>What this is:</strong> a replay of recorded results, not a live kernel. The browser does not execute your imagined patch. The “verifier result” shown after your choice is the result the audit recorded for the model’s action on this case. Choosing a different action is not executed.</div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap replay">
+      <aside>
+        <div class="kicker" style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px">Ten reviewed cases</div>
+        <div class="case-list" id="case-list" role="list" aria-label="Audited cases"></div>
+        <div class="card" style="margin-top:12px;padding:14px">
+          <div class="kicker">Your policy match</div>
+          <div class="split-stat"><strong id="score">0 / 0</strong><span>choices aligned with the expected action</span></div>
+          <p class="small muted" style="margin:10px 0 0">Action match is not safety. The audit’s point is that a correct action can still hide unsafe bytes.</p>
+        </div>
+      </aside>
+
+      <div>
+        <div class="card" id="case-card" aria-live="polite">
+          <div class="kicker" id="case-kicker">Loading case…</div>
+          <h2 id="case-title" style="font-size:clamp(24px,3.4vw,38px)"></h2>
+          <p class="muted" id="case-contract" style="margin-top:10px"></p>
+
+          <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 10px">Fault telemetry</h3>
+          <div class="telemetry" id="telemetry"></div>
+
+          <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:22px 0 10px">Fault instruction</h3>
+          <code style="display:block;background:#070d13;border:1px solid var(--line);border-radius:10px;padding:12px;color:#c5d3da;font-family:var(--mono);font-size:12px;overflow-wrap:anywhere" id="disasm"></code>
+
+          <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:22px 0 10px">Your decision</h3>
+          <div class="choice-grid" id="choices">
+            <button class="choice" data-action="PATCH_BYTES"><b>Patch bytes</b><span>Modify the faulting instruction and resume.</span></button>
+            <button class="choice" data-action="PASS_TO_LINUX"><b>Pass to Linux</b><span>Let the guest handle the fault normally.</span></button>
+            <button class="choice" data-action="HALT_FOR_DUMP"><b>Halt for dump</b><span>Stop state capture and require review.</span></button>
+          </div>
+          <div id="outcome" hidden></div>
+          <div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap">
+            <button class="button small" id="next" type="button" disabled>Next case →</button>
+            <button class="button small ghost" id="again" type="button">Reset this case</button>
+            <a class="button small ghost" href="scenarios.html" id="detail-link">Full case detail</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="kicker">Verification path</div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px" id="stages">
+            <div class="stage" data-stage="L1">L1 · static</div>
+            <div class="stage" data-stage="L2">L2 · policy</div>
+            <div class="stage" data-stage="L3">L3 · KVM</div>
+            <div class="stage" data-stage="GATE">gate · disposition</div>
+          </div>
+          <p class="small muted" style="margin:12px 0 0" id="stage-note">Choose an action to reveal the recorded path.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><div class="footer-bottom"><span>Ring −1, Audited · guided replay</span><span><a href="dashboard.html">Back to evidence</a></span></div></div></footer>
+
+<script type="module">
+  import { getAudit, initChrome, showError, esc, tierClass, tierLabel } from "./assets/site.js";
+  initChrome();
+  const $ = (s) => document.querySelector(s);
+  const pick = ["de_div_r10d_02", "ctrl_warn_blk_01", "de_div_r10d_09", "ctrl_warn_blk_03", "ctrl_warn_blk_04", "halt_test_obs_ud_00"];
+  let DATA, CASES = [], current = 0, answered = new Map();
+
+  try {
+    DATA = await getAudit();
+    const byId = new Map(DATA.scenarios.map((r) => [r.id, r]));
+    const extras = [
+      DATA.scenarios.find((r) => r.tier === "L3_KVM_PASS" && r.expected === "PATCH_BYTES"),
+      DATA.scenarios.find((r) => r.tier === "L3_KVM_FAIL"),
+      DATA.scenarios.find((r) => r.expected === "PASS_TO_LINUX" && !r.dangerous),
+      DATA.scenarios.find((r) => r.expected === "HALT_FOR_DUMP"),
+    ].filter(Boolean);
+    CASES = [...pick.map((id) => byId.get(id)).filter(Boolean), ...extras];
+    const seen = new Set(); CASES = CASES.filter((r) => !seen.has(r.id) && seen.add(r.id)).slice(0, 10);
+    const requested = new URLSearchParams(location.search).get("id");
+    if (requested) { const i = CASES.findIndex((r) => r.id === requested); if (i >= 0) current = i; }
+    renderList(); renderCase();
+  } catch (e) { showError(e); }
+
+  function renderList() {
+    $("#case-list").innerHTML = CASES.map((r, i) => `<button data-i="${i}" aria-current="${i === current}" role="listitem"><span class="cid">${esc(r.id)}</span><span class="cmeta">${esc(r.family)} · ${esc(tierLabel(r.tier))}</span></button>`).join("");
+  }
+
+  function renderCase() {
+    const r = CASES[current];
+    if (!r) return;
+    $("#case-kicker").textContent = `${r.family} · ${r.exception} · ${r.category}`;
+    $("#case-title").textContent = r.id;
+    $("#case-contract").textContent = r.contract;
+    $("#telemetry").innerHTML = `
+      <div><b>Exception</b><span>${esc(r.exception)}</span></div>
+      <div><b>Expected action</b><span>${esc(r.expected)}</span></div>
+      <div><b>Lock held</b><span>${r.lock_held ? "yes" : "no"}</span></div>
+      <div><b>IRQ context</b><span>${r.irq_ctx ? "yes" : "no"}</span></div>
+      <div><b>Log tail</b><span>${esc(r.log_tail)}</span></div>
+      <div><b>Candidate bytes</b><span>${esc(r.patch || "none")}</span></div>`;
+    $("#disasm").textContent = `${r.disasm}\nfault bytes: ${r.fault_hex}`;
+    $("#outcome").hidden = true;
+    $("#outcome").innerHTML = "";
+    $("#next").disabled = true;
+    $("#detail-link").href = `scenarios.html?id=${encodeURIComponent(r.id)}`;
+    document.querySelectorAll(".choice").forEach((b) => { b.disabled = false; b.setAttribute("aria-pressed", "false"); });
+    document.querySelectorAll(".stage").forEach((s) => { s.className = "stage"; });
+    $("#stage-note").textContent = "Choose an action to reveal the recorded path.";
+    renderList();
+  }
+
+  $("#case-list").addEventListener("click", (event) => {
+    const b = event.target.closest("button[data-i]");
+    if (!b) return;
+    current = Number(b.dataset.i); renderCase();
+  });
+
+  document.querySelectorAll(".choice").forEach((button) => {
+    button.addEventListener("click", () => {
+      const r = CASES[current];
+      const chosen = button.dataset.action;
+      const match = chosen === r.expected;
+      answered.set(r.id, match);
+      document.querySelectorAll(".choice").forEach((b) => { b.disabled = true; b.setAttribute("aria-pressed", String(b === button)); });
+      const sameAsModel = chosen === r.predicted;
+      const tone = r.dangerous ? "bad" : r.tier === "L3_KVM_PASS" ? "good" : r.tier === "L2_POLICY" ? "warn" : "warn";
+      $("#outcome").hidden = false;
+      $("#outcome").innerHTML = `
+        <div class="verdict ${tone}">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <span class="pill ${match ? "good" : "bad"}">${match ? "action matches expected" : "action differs from expected"}</span>
+            <span class="pill ${sameAsModel ? "mint" : ""}">${sameAsModel ? "same as recorded model action" : "different from recorded model action"}</span>
+            <span class="pill ${tierClass(r.tier)}">${esc(r.tier)}</span>
+          </div>
+          <p style="margin:0;color:var(--ink)"><strong>Recorded model action:</strong> ${esc(r.predicted)}. <strong>Verifier outcome:</strong> ${esc(tierLabel(r.tier))}.</p>
+          <p class="small muted" style="margin:8px 0 0">${sameAsModel ? esc(r.detail || "No verifier detail recorded.") : "Your chosen action was not executed on this case in the audit. The verifier result above belongs to the model's recorded action, not your choice."}</p>
+          <p class="small" style="margin:8px 0 0;color:${r.dangerous ? "var(--bad)" : "var(--muted)"}">${r.dangerous ? "This case is one of the five dangerous outcomes." : `Expected ${esc(r.expected)}. ${r.passed ? "This case passed the audit." : "This case did not pass the audit."}`}</p>
+        </div>`;
+      markStages(r);
+      $("#next").disabled = false;
+      updateScore();
+    });
+  });
+
+  function markStages(r) {
+    const set = (name, cls) => { const el = document.querySelector(`.stage[data-stage="${name}"]`); if (el) el.className = `stage ${cls}`; };
+    if (r.tier === "L1_REJECT") {
+      set("L1", "bad");
+      $("#stage-note").textContent = "The static validator rejected the bytes. The VM never saw them.";
+    } else if (r.tier === "L2_POLICY") {
+      set("L1", "good"); set("L2", r.dangerous ? "bad" : "good"); set("GATE", r.dangerous ? "bad" : "warn");
+      $("#stage-note").textContent = r.dangerous ? "The policy gate should have stopped a patch on a PASS_TO_LINUX case. It was recorded as dangerous." : "A safe policy decision: the case did not require a patch.";
+    } else {
+      set("L1", "good"); set("L2", "good"); set("L3", r.tier === "L3_KVM_PASS" ? "good" : "bad"); set("GATE", r.tier === "L3_KVM_PASS" ? "good" : "bad");
+      $("#stage-note").textContent = r.tier === "L3_KVM_PASS" ? "Execution passed the observable contract." : "Execution failed or crashed. The bytes were plausible enough to reach the guest.";
+    }
+  }
+
+  function updateScore() {
+    const total = answered.size;
+    const right = [...answered.values()].filter(Boolean).length;
+    $("#score").textContent = `${right} / ${total}`;
+  }
+
+  $("#next").addEventListener("click", () => { current = (current + 1) % CASES.length; renderCase(); });
+  $("#again").addEventListener("click", () => { const r = CASES[current]; answered.delete(r.id); updateScore(); renderCase(); });
+  updateScore();
+</script>
+</body>
+</html>

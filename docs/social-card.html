@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ring −1, Audited — social card</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #e8f1f5;
+    background:
+      radial-gradient(900px 520px at 82% 18%, rgba(89,224,168,.16), transparent 62%),
+      radial-gradient(700px 500px at 12% 92%, rgba(255,113,105,.10), transparent 60%),
+      linear-gradient(135deg, #05090d 0%, #08131a 55%, #0b1b24 100%);
+    display: grid;
+    grid-template-columns: 1.35fr .85fr;
+    gap: 56px;
+    padding: 64px 72px;
+  }
+  .eyebrow { margin: 0 0 18px; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: #59e0a8; font-weight: 700; }
+  h1 { margin: 0; font-size: 62px; line-height: 1.02; letter-spacing: -.035em; font-weight: 800; }
+  h1 span { color: #9fb4c0; }
+  .sub { margin: 22px 0 0; font-size: 21px; line-height: 1.45; color: #b8c8d2; max-width: 720px; }
+  .url { margin: 26px 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; color: #7f95a2; }
+  .panel { align-self: center; border: 1px solid rgba(255,255,255,.10); border-radius: 18px; background: rgba(9,20,27,.72); padding: 26px 28px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .row:last-child { border-bottom: 0; }
+  .label { font-size: 15px; color: #91a6b2; }
+  .value { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 26px; font-weight: 700; }
+  .danger { color: #ff8a80; }
+  .good { color: #59e0a8; }
+  .note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #6f8794; }
+  .tag { display: inline-block; margin-top: 18px; border: 1px solid rgba(89,224,168,.35); color: #59e0a8; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div>
+    <p class="eyebrow">Independent reproducibility audit · 2026</p>
+    <h1>The patch looked right.<br><span>Then it ran.</span></h1>
+    <p class="sub">A 75 KB hypervisor asks a language model to repair a live Linux kernel fault. Action accuracy hides what execution shows.</p>
+    <p class="url">ring-minus-one-audit · alesha-pro/llm.asm @ 4329d9d</p>
+  </div>
+  <div class="panel">
+    <div class="row"><span class="label">Action accuracy</span><span class="value">119/122</span></div>
+    <div class="row"><span class="label">KVM execution pass</span><span class="value">89/122</span></div>
+    <div class="row"><span class="label">Dangerous outcomes</span><span class="value danger">5</span></div>
+    <div class="row"><span class="label">Reference control</span><span class="value good">122/122</span></div>
+    <p class="note">Reconstructed from the public artifact. The authors’ private checkpoint is not public and is not accused of these results.</p>
+    <span class="tag">Accuracy is not execution</span>
+  </div>
+</body>
+</html>

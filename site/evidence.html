@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#05080b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method and limits — Ring −1, Audited</title>
+<meta name="description" content="Claims, corrections, hashes, limitations, and primary references behind the Ring −1 kernel-patching audit.">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+<style>
+  .toc { display:flex; flex-wrap:wrap; gap:6px; margin:20px 0 0; }
+  .toc a { font-size:12px; padding:7px 10px; border:1px solid var(--line); border-radius:8px; text-decoration:none; color:var(--muted); }
+  .toc a:hover { border-color:var(--mint); color:var(--ink); }
+  .hash { font-family:var(--mono); font-size:11px; color:var(--muted); overflow-wrap:anywhere; }
+  .refs { display:grid; gap:10px; }
+  .ref { padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.02); font-size:13px; color:var(--muted); }
+  .ref b { color:var(--ink); }
+  .anchor { scroll-margin-top:90px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">R−1</span> Ring −1, Audited</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="index.html">Overview</a><a href="dashboard.html">Dashboard</a><a href="scenarios.html">Cases</a><a href="verifier.html">Verifier</a><a href="atlas.html">3D Atlas</a><a href="game.html">Game</a><a href="academy.html">Academy</a><a href="business.html">Business</a><a href="evidence.html">Evidence</a>
+      <span class="nav-cta"><a href="../preview.html">Live demo</a></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Method and limits</p>
+      <h1>What we proved. What we did not.</h1>
+      <p class="lead">The audit is reproducible from the public artifact and the scripts in this repository. The authors’ private checkpoint is not public; the audit does not claim to have tested it. The distinction is the whole point.</p>
+      <nav class="toc" aria-label="On this page"><a href="#claims">Claims</a><a href="#levels">Four levels</a><a href="#corrections">Corrections</a><a href="#limits">Limits</a><a href="#hashes">Hashes</a><a href="#reproduce">Reproduce</a><a href="#references">References</a></nav>
+    </div>
+  </section>
+
+  <section class="section tight anchor" id="claims">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Claims</p><h2>Claim-by-claim verdicts.</h2></div><p class="muted">A number can be verified, not reproducible, or not executed. The labels matter.</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Claim</th><th>Public evidence</th><th>Audit verdict</th></tr></thead>
+          <tbody>
+            <tr><td>75,424-byte Type-2 hypervisor</td><td class="mono">hv/surgeon.bin</td><td><span class="pill good">Verified</span> 75,416 B; −8 B; stable across NASM 2.15.05 and 3.01</td></tr>
+            <tr><td>600 labelled crash scenarios</td><td class="mono">scenarios_600.jsonl</td><td><span class="pill good">Verified</span> 600 rows, SHA-256, 356/122/122 split</td></tr>
+            <tr><td>Labels require crash reasoning</td><td>visible telemetry + lock flags</td><td><span class="pill warn">Shortcut learnable</span> simple rule recovers 600/600; test has 0 lock cases</td></tr>
+            <tr><td>bf16 base = 20/122</td><td>upstream table</td><td><span class="pill good">Verified exactly</span> 20/122, 10 dangerous</td></tr>
+            <tr><td>SFT = 117/122</td><td>upstream table</td><td><span class="pill warn">Not reproducible</span> checkpoint and teacher corpus absent; reconstruction 119/122 action, 89/122 L3</td></tr>
+            <tr><td>GRPO = 119/122, zero dangerous</td><td>upstream table</td><td><span class="pill warn">Not reproducible</span> checkpoint and rollouts absent; reference patches pass 122/122 L3</td></tr>
+            <tr><td>11.1 s post-fault latency</td><td>author post, not repo</td><td><span class="pill warn">Not independently verified</span> no AMD SVM host; TSC divisor is 2.3 GHz</td></tr>
+            <tr><td>“Ring −1” hypervisor execution</td><td>QEMU/AMD SVM</td><td><span class="pill warn">Not executed</span> Intel host has no AMD-V; L3 runs patches inside a KVM guest</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight anchor" id="levels">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Method</p><h2>Four levels, one separation.</h2></div><p class="muted">The audit’s contribution is not a new model. It is the refusal to conflate a label with execution.</p></div>
+      <div class="pipeline">
+        <div class="pipe-step"><div class="num">01 / BUILD</div><b>Artifact</b><span>Rebuild, hash, compare size, inspect the output parser and no-hint path.</span></div>
+        <div class="pipe-step"><div class="num">02 / DATA</div><b>Benchmark</b><span>Label determinism, split disjointness, flag informativeness, reference validity.</span></div>
+        <div class="pipe-step"><div class="num">03 / ACTION</div><b>Decision</b><span>Schema, static validator, predicted action. The 119/122 number lives here.</span></div>
+        <div class="pipe-step"><div class="num">04 / EXECUTE</div><b>KVM</b><span>Apply bytes at the fault site. Check output, return, canaries, lock, repeat, boot.</span></div>
+        <div class="pipe-step"><div class="num">05 / CONTROL</div><b>Gate</b><span>Policy rejects PASS_TO_LINUX patches before execution; human owns the result.</span></div>
+      </div>
+      <div class="grid-2" style="margin-top:18px">
+        <div class="note"><strong>Reference control:</strong> the dataset’s own patches pass 122/122, including 102 executions and 20 safe policy decisions. This proves the harness is functional. It does not prove the model is safe.</div>
+        <div class="note warn"><strong>Kernel fidelity:</strong> the exact upstream 5.15 kernel reproduces the same tier counts as the 7.0 host kernel. The result is not a kernel-version artifact.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight anchor" id="corrections">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Corrections</p><h2>Where the audit changed its own story.</h2></div><p class="muted">An audit that never corrects itself is a press release. These are the material corrections.</p></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Numbers</h3>
+          <ul class="list-clean">
+            <li>Depth-3 tree accuracy is 83.6%, not 100%; depth-5 is 91.8%.</li>
+            <li>Hypervisor size is 75,416 B, 8 bytes smaller than the claimed 75,424 B.</li>
+            <li>TSC is 2.112 GHz, not 2.30 GHz; 11.1 s displayed is about 12.09 s true.</li>
+            <li>Container tests are 26/26, not the older 24/24.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Claims</h3>
+          <ul class="list-clean">
+            <li>Live-kBench supports +29% crash resolution, not +25% patch equivalence.</li>
+            <li>Sanitizers target memory corruption, races, and lock ordering, not these five failures.</li>
+            <li>ARM64 QEMU TCG on x86 is not a faithful weak-memory oracle.</li>
+            <li>The Torvalds/Claude page-cache race is context, not evidence about this artifact.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight anchor" id="limits">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Limits</p><h2>What this audit cannot prove.</h2></div><p class="muted">These are not footnotes. They bound the commercial claim.</p></div>
+      <div class="grid-2">
+        <div class="card">
+          <ul class="checklist bad">
+            <li>No AMD SVM execution; the full hypervisor path was not run.</li>
+            <li>No private checkpoint or teacher corpus; the 119/zero-danger claim is unverified, not disproven.</li>
+            <li>No developer file/function mapping; patch IoU and a meaningful LLM judge are not applicable as stated.</li>
+            <li>No dates/CVEs/commits in the dataset; a true cutoff split is not possible without external mapping.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul class="checklist bad">
+            <li>No sanitizer rebuild; it would not catch the five actual failures.</li>
+            <li>No ARM64 KVM hardware; QEMU TCG is not a faithful memory-ordering oracle.</li>
+            <li>No production kernel; this is synthetic live fault-site byte patching, not general repair.</li>
+            <li>No 2027 peer-reviewed kernel-patching evidence; the 2027 sources are industry signals.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note bad" style="margin-top:18px"><strong>The honest sentence:</strong> the public artifact, reconstructed, reaches 89/122 under execution with five dangerous outcomes. The author’s private 119/zero-danger result may be true, but it is not reproducible from the public evidence.</div>
+    </div>
+  </section>
+
+  <section class="section tight anchor" id="hashes">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Provenance</p><h2>Hashes and identifiers.</h2></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Object</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Upstream</td><td class="hash">https://github.com/alesha-pro/llm.asm @ 4329d9dd47dbe6484dba1863e0409ae3583f8409</td></tr>
+            <tr><td>Dataset</td><td class="hash">b297e16550803655c3fc60e8cd7923854dc5c0706e0ad213ce7c109b36a1be77</td></tr>
+            <tr><td>GGUF</td><td class="hash">ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd</td></tr>
+            <tr><td>Reference kernel image</td><td class="hash">93507ae1990a9202b0f467a0a77a69f5766a6379ccac8f00dcf3cffcd7f7a58e</td></tr>
+            <tr><td>Reference kernel</td><td class="hash">2ff0d20c0e7b3b51d171ad8b647b50cdcd3c9b636ec3bf734d7865d6fa774f06</td></tr>
+            <tr><td>Headers generic</td><td class="hash">c4b43b215323f1284f98dd5da0efa51d767de1b9305533296a9653bff2cb556b</td></tr>
+            <tr><td>Headers all</td><td class="hash">d92f81e8ff6fab1fd71c08260ee055a3a64137e3cd0b1f5c862d687b14aeeb8a</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight anchor" id="reproduce">
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="card">
+          <div class="kicker">Run it</div>
+          <h3>From clone to evidence.</h3>
+          <code class="block" style="display:block;white-space:pre-wrap;background:#070d13;border:1px solid var(--line);border-radius:10px;padding:14px;color:#c5d3da;font-family:var(--mono);font-size:12px">make audit
+make report
+make test
+docker compose run --rm test</code>
+          <p class="small muted" style="margin:12px 0 0">The exact-kernel recheck requires the documented 5.15 artifacts. The full hypervisor execution requires AMD SVM hardware.</p>
+        </div>
+        <div class="card">
+          <div class="kicker">Machine-readable</div>
+          <h3>The same data this site uses.</h3>
+          <p class="muted">The showcase loads a generated JSON file. You can inspect or download it directly.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="button small" href="assets/data/audit.json" download>Download audit.json</a><a class="button small ghost" href="../results/summary.json">Canonical summary.json</a><a class="button small ghost" href="../REPORT-A-Z.md">Full report</a></div>
+          <p class="small dim" style="margin:12px 0 0">The JSON is generated by <code>scripts/build_site_data.py</code> and refuses to run if the canonical 89/122 result changes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight anchor" id="references">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">References</p><h2>Primary sources and context.</h2></div><p class="muted">The full list, with annotations, is in <a href="../docs/REFERENCES.md">docs/REFERENCES.md</a>.</p></div>
+      <div class="refs">
+        <div class="ref"><b>Live-kBench.</b> Huang et al., ICML 2026, PMLR 306:47332–47345. arXiv 2602.02690. 534 bugs; execution feedback improves crash resolution by 29 percentage points.</div>
+        <div class="ref"><b>RGym.</b> 143 verified bugs; call stacks, blamed commits, function exploration, and feedback retries.</div>
+        <div class="ref"><b>ESEM 2026 judge study.</b> Zhan, Wang, Wei, Xiang. “How Reliable Is LLM-as-Judge for Patch Correctness Assessment?” DOI 10.4230/LIPIcs.ESEM.2026.21.</div>
+        <div class="ref"><b>NIST AI 800-3.</b> Keller, “Expanding the AI Evaluation Toolbox with Statistical Models,” Feb 2026. Recommends GLMM; does not prescribe Clopper–Pearson.</div>
+        <div class="ref"><b>Linux kernel.</b> AI coding assistants and kernel guidelines for tool-generated content. Human submitter, DCO, review, and disclosure.</div>
+        <div class="ref"><b>OWASP AISVS Appendix C.</b> Provenance and signed metadata for AI-generated code.</div>
+        <div class="ref"><b>Trail of Bits.</b> 2026 regression review and patching playbook; 21 regressions in 130+ merged patches.</div>
+        <div class="ref"><b>2027 industry signals.</b> Gartner, Sonar, Cycode. Vendor/industry sources, not peer-reviewed proof about this artifact.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><div class="footer-bottom"><span>Ring −1, Audited · method and limits</span><span><a href="dashboard.html">Back to the numbers</a></span></div></div></footer>
+</body>
+</html>

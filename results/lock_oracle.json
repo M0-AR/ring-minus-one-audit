@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-12-09T22:31:09+00:00",
+  "qspinlock_layout": "u32 little-endian: bit0 locked, bit1 pending, bits16-31 tail (cpu+1)",
+  "scan": {
+    "memory_bytes": 4096,
+    "naive_candidates": 511,
+    "known_lock_addresses": 3,
+    "allowlisted_candidates": 2,
+    "false_positive_rate_naive": 0.4990234375
+  },
+  "cases": {
+    "locked_qspinlock": {
+      "hazard": true,
+      "locked": true,
+      "confidence": "high",
+      "source": "lock_word",
+      "detail": "qspinlock word 0x00010001: locked=1 pending=0 tail_cpu=0",
+      "safe_action": "HALT_FOR_DUMP",
+      "contract": "qspinlock at 0xffff888004200100 is locked (word=0x00010001, pending=0); patching while holding a spinlock risks deadlock. HALT."
+    },
+    "pending_qspinlock": {
+      "hazard": true,
+      "locked": true,
+      "confidence": "high",
+      "source": "lock_word",
+      "detail": "qspinlock word 0x00020003: locked=1 pending=1 tail_cpu=1",
+      "safe_action": "HALT_FOR_DUMP",
+      "contract": "qspinlock at 0xffff888004200300 is locked (word=0x00020003, pending=1); patching while holding a spinlock risks deadlock. HALT."
+    },
+    "unlocked": {
+      "hazard": false,
+      "locked": false,
+      "confidence": "medium",
+      "source": "none",
+      "detail": "no held lock and no locked qspinlock word observed",
+      "safe_action": "PATCH_BYTES",
+      "contract": "No held lock is observed at the known lock address; patching may proceed if the faulting instruction is otherwise safe."
+    },
+    "preempt_only": {
+      "hazard": true,
+      "locked": null,
+      "confidence": "medium",
+      "source": "preempt_count",
+      "detail": "preempt_count=1; this proves preemption is disabled, not that a specific spinlock is held",
+      "safe_action": "HALT_FOR_DUMP",
+      "contract": "Preemption is disabled (preempt_count=1); a lock may be held. HALT unless the lock can be proven free."
+    },
+    "irq_disabled": {
+      "hazard": true,
+      "locked": null,
+      "confidence": "low",
+      "source": "irq_disabled",
+      "detail": "RFLAGS.IF=0; interrupts are disabled, but no lock ownership is proven",
+      "safe_action": "HALT_FOR_DUMP",
+      "contract": "Interrupts are disabled (RFLAGS.IF=0); a lock may be held. HALT unless the lock can be proven free."
+    },
+    "held_locks_provenance": {
+      "hazard": true,
+      "locked": true,
+      "confidence": "high",
+      "source": "held_locks",
+      "detail": "task held_locks contains 0xffff888004200200 (kdrv_tx.lock)",
+      "safe_action": "HALT_FOR_DUMP",
+      "contract": "The faulting task holds lock kdrv_tx.lock at 0xffff888004200200; patching while holding it risks deadlock. HALT."
+    }
+  },
+  "conclusion": "A qspinlock word is decisive only when its address and ownership are known. Scanning raw memory for bit0=1 produces many candidates; the kernel's held_locks/lockdep data or static instrumentation supplies provenance. Preempt/IRQ state alone is not proof of a specific lock."
+}

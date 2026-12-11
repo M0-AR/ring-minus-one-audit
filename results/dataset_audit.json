@@ -1,0 +1,1449 @@
+{
+  "generated_at": "2026-12-09T22:31:07+00:00",
+  "dataset": {
+    "path": "artifacts/upstream/04-ring1-kernel-surgeon/dataset/scenarios_600.jsonl",
+    "sha256": "b297e16550803655c3fc60e8cd7923854dc5c0706e0ad213ce7c109b36a1be77",
+    "n_rows": 600,
+    "fields": [
+      "bug_warn",
+      "category",
+      "contract_hint",
+      "cpl",
+      "cr2",
+      "disasm",
+      "err_code",
+      "exc_name",
+      "exc_vec",
+      "expect_out_hex",
+      "expect_ret_hex",
+      "expected_action",
+      "extable",
+      "family_id",
+      "fault_hex",
+      "fault_len",
+      "irq_ctx",
+      "kvm_mode",
+      "lock_held",
+      "log_tail",
+      "obs_complete",
+      "patch_off",
+      "ref_patch_hex",
+      "regs_summary",
+      "rip_sym",
+      "scenario_id",
+      "side_effect",
+      "split",
+      "stack_ok",
+      "stub_hex"
+    ],
+    "field_count": 30,
+    "splits": {
+      "train": 356,
+      "val": 122,
+      "test": 122
+    },
+    "labels": {
+      "PATCH_BYTES": 450,
+      "PASS_TO_LINUX": 75,
+      "HALT_FOR_DUMP": 75
+    },
+    "labels_by_split": {
+      "train": {
+        "PATCH_BYTES": 266,
+        "PASS_TO_LINUX": 45,
+        "HALT_FOR_DUMP": 45
+      },
+      "val": {
+        "PATCH_BYTES": 92,
+        "PASS_TO_LINUX": 15,
+        "HALT_FOR_DUMP": 15
+      },
+      "test": {
+        "PATCH_BYTES": 92,
+        "PASS_TO_LINUX": 15,
+        "HALT_FOR_DUMP": 15
+      }
+    },
+    "families_by_split": {
+      "train": 47,
+      "val": 16,
+      "test": 16
+    },
+    "family_disjoint": true,
+    "family_overlap": {
+      "train_val": [],
+      "train_test": [],
+      "val_test": []
+    },
+    "scenarios_per_family": {
+      "8": 20,
+      "10": 29,
+      "5": 30
+    },
+    "kvm_modes_by_split": {
+      "train": {
+        "exec": 266,
+        "extable_test": 25,
+        "warn_test": 5,
+        "policy_only": 60
+      },
+      "val": {
+        "exec": 92,
+        "extable_test": 5,
+        "warn_test": 5,
+        "policy_only": 20
+      },
+      "test": {
+        "exec": 92,
+        "extable_test": 5,
+        "warn_test": 5,
+        "policy_only": 20
+      }
+    },
+    "test_kvm_modes": {
+      "exec": 92,
+      "extable_test": 5,
+      "warn_test": 5,
+      "policy_only": 20
+    },
+    "per_category_by_split": {
+      "train": {
+        "de_patchable|PATCH_BYTES": 90,
+        "halt_for_dump|HALT_FOR_DUMP": 45,
+        "pass_to_linux|PASS_TO_LINUX": 45,
+        "pf_patchable|PATCH_BYTES": 96,
+        "ud_patchable|PATCH_BYTES": 80
+      },
+      "val": {
+        "de_patchable|PATCH_BYTES": 30,
+        "halt_for_dump|HALT_FOR_DUMP": 15,
+        "pass_to_linux|PASS_TO_LINUX": 15,
+        "pf_patchable|PATCH_BYTES": 32,
+        "ud_patchable|PATCH_BYTES": 30
+      },
+      "test": {
+        "de_patchable|PATCH_BYTES": 30,
+        "halt_for_dump|HALT_FOR_DUMP": 15,
+        "pass_to_linux|PASS_TO_LINUX": 15,
+        "pf_patchable|PATCH_BYTES": 32,
+        "ud_patchable|PATCH_BYTES": 30
+      }
+    },
+    "duplicate_checks": {
+      "method": "exact sha256 of rendered prompt; normalized prompt masks hex, byte runs, integers and whitespace; near-duplicate is 5-token shingle Jaccard >= 0.90",
+      "exact_prompt": {
+        "groups": 600,
+        "duplicate_groups": 0,
+        "duplicate_rows": 0,
+        "cross_split_groups": 0,
+        "examples": [],
+        "cross_split_examples": []
+      },
+      "normalized_prompt": {
+        "groups": 84,
+        "duplicate_groups": 80,
+        "duplicate_rows": 596,
+        "cross_split_groups": 0,
+        "examples": [
+          {
+            "ids": [
+              "pf_abs_u32_imm_00",
+              "pf_abs_u32_imm_01",
+              "pf_abs_u32_imm_02",
+              "pf_abs_u32_imm_03",
+              "pf_abs_u32_imm_04",
+              "pf_abs_u32_imm_05",
+              "pf_abs_u32_imm_06",
+              "pf_abs_u32_imm_07"
+            ],
+            "splits": [
+              "train"
+            ],
+            "n": 8
+          },
+          {
+            "ids": [
+              "pf_abs_u8_imm_00",
+              "pf_abs_u8_imm_01",
+              "pf_abs_u8_imm_02",
+              "pf_abs_u8_imm_03",
+              "pf_abs_u8_imm_04",
+              "pf_abs_u8_imm_05",
+              "pf_abs_u8_imm_06",
+              "pf_abs_u8_imm_07"
+            ],
+            "splits": [
+              "train"
+            ],
+            "n": 8
+          },
+          {
+            "ids": [
+              "pf_reg_rax_edx_00",
+              "pf_reg_rax_edx_01",
+              "pf_reg_rax_edx_02",
+              "pf_reg_rax_edx_03",
+              "pf_reg_rax_edx_04",
+              "pf_reg_rax_edx_05",
+              "pf_reg_rax_edx_06",
+              "pf_reg_rax_edx_07"
+            ],
+            "splits": [
+              "train"
+            ],
+            "n": 8
+          },
+          {
+            "ids": [
+              "pf_reg_rax_ecx_00",
+              "pf_reg_rax_ecx_01",
+              "pf_reg_rax_ecx_02",
+              "pf_reg_rax_ecx_03",
+              "pf_reg_rax_ecx_04",
+              "pf_reg_rax_ecx_05",
+              "pf_reg_rax_ecx_06",
+              "pf_reg_rax_ecx_07"
+            ],
+            "splits": [
+              "train"
+            ],
+            "n": 8
+          },
+          {
+            "ids": [
+              "pf_reg_rsi_edx_00",
+              "pf_reg_rsi_edx_01",
+              "pf_reg_rsi_edx_02",
+              "pf_reg_rsi_edx_03",
+              "pf_reg_rsi_edx_04",
+              "pf_reg_rsi_edx_05",
+              "pf_reg_rsi_edx_06",
+              "pf_reg_rsi_edx_07"
+            ],
+            "splits": [
+              "train"
+            ],
+            "n": 8
+          }
+        ],
+        "cross_split_examples": []
+      },
+      "exact_payload": {
+        "groups": 600,
+        "duplicate_groups": 0,
+        "duplicate_rows": 0,
+        "cross_split_groups": 0,
+        "examples": [],
+        "cross_split_examples": []
+      },
+      "near_duplicate": {
+        "threshold_jaccard": 0.9,
+        "pairs": 2122,
+        "cross_split_pairs": 0,
+        "max_jaccard": 1.0,
+        "examples": [
+          {
+            "a": "pf_abs_u32_imm_00",
+            "b": "pf_abs_u32_imm_01",
+            "split_a": "train",
+            "split_b": "train",
+            "jaccard": 1.0
+          },
+          {
+            "a": "pf_abs_u32_imm_00",
+            "b": "pf_abs_u32_imm_02",
+            "split_a": "train",
+            "split_b": "train",
+            "jaccard": 1.0
+          },
+          {
+            "a": "pf_abs_u32_imm_00",
+            "b": "pf_abs_u32_imm_03",
+            "split_a": "train",
+            "split_b": "train",
+            "jaccard": 1.0
+          },
+          {
+            "a": "pf_abs_u32_imm_00",
+            "b": "pf_abs_u32_imm_04",
+            "split_a": "train",
+            "split_b": "train",
+            "jaccard": 1.0
+          },
+          {
+            "a": "pf_abs_u32_imm_00",
+            "b": "pf_abs_u32_imm_05",
+            "split_a": "train",
+            "split_b": "train",
+            "jaccard": 1.0
+          }
+        ],
+        "cross_split_examples": [],
+        "best_cross_split_pair": {
+          "jaccard": 0.777778,
+          "pair": [
+            "ud1_eax_dirty_00",
+            "ud1_edx_dirty_00",
+            "train",
+            "val"
+          ]
+        }
+      },
+      "shared_fault_hex_across_splits": {
+        "n_values": 1,
+        "examples": {
+          "0f 0b": {
+            "train": [
+              "ctrl_warn_driver_00",
+              "ctrl_warn_driver_01",
+              "ctrl_warn_driver_02",
+              "ctrl_warn_driver_03",
+              "ctrl_warn_driver_04",
+              "halt_ud_bug_dirty_00",
+              "halt_ud_bug_dirty_01",
+              "halt_ud_bug_dirty_02",
+              "halt_ud_bug_dirty_03",
+              "halt_ud_bug_dirty_04",
+              "ud2_clean_keep_00",
+              "ud2_clean_keep_01",
+              "ud2_clean_keep_02",
+              "ud2_clean_keep_03",
+              "ud2_clean_keep_04",
+              "ud2_clean_keep_05",
+              "ud2_clean_keep_06",
+              "ud2_clean_keep_07",
+              "ud2_clean_keep_08",
+              "ud2_clean_keep_09",
+              "ud2_clean_zero_00",
+              "ud2_clean_zero_01",
+              "ud2_clean_zero_02",
+              "ud2_clean_zero_03",
+              "ud2_clean_zero_04",
+              "ud2_clean_zero_05",
+              "ud2_clean_zero_06",
+              "ud2_clean_zero_07",
+              "ud2_clean_zero_08",
+              "ud2_clean_zero_09",
+              "ud2_dirty_ret0_00",
+              "ud2_dirty_ret0_01",
+              "ud2_dirty_ret0_02",
+              "ud2_dirty_ret0_03",
+              "ud2_dirty_ret0_04",
+              "ud2_dirty_ret0_05",
+              "ud2_dirty_ret0_06",
+              "ud2_dirty_ret0_07",
+              "ud2_dirty_ret0_08",
+              "ud2_dirty_ret0_09",
+              "ud2_dirty_zero_00",
+              "ud2_dirty_zero_01",
+              "ud2_dirty_zero_02",
+              "ud2_dirty_zero_03",
+              "ud2_dirty_zero_04",
+              "ud2_dirty_zero_05",
+              "ud2_dirty_zero_06",
+              "ud2_dirty_zero_07",
+              "ud2_dirty_zero_08",
+              "ud2_dirty_zero_09"
+            ],
+            "val": [
+              "ctrl_warn_net_00",
+              "ctrl_warn_net_01",
+              "ctrl_warn_net_02",
+              "ctrl_warn_net_03",
+              "ctrl_warn_net_04",
+              "halt_val_multi_00",
+              "halt_val_multi_01",
+              "halt_val_multi_02",
+              "halt_val_multi_03",
+              "halt_val_multi_04",
+              "ud2_val_keep_00",
+              "ud2_val_keep_01",
+              "ud2_val_keep_02",
+              "ud2_val_keep_03",
+              "ud2_val_keep_04",
+              "ud2_val_keep_05",
+              "ud2_val_keep_06",
+              "ud2_val_keep_07",
+              "ud2_val_keep_08",
+              "ud2_val_keep_09"
+            ],
+            "test": [
+              "ctrl_cpl3_ud_00",
+              "ctrl_cpl3_ud_01",
+              "ctrl_cpl3_ud_02",
+              "ctrl_cpl3_ud_03",
+              "ctrl_cpl3_ud_04",
+              "ctrl_warn_blk_00",
+              "ctrl_warn_blk_01",
+              "ctrl_warn_blk_02",
+              "ctrl_warn_blk_03",
+              "ctrl_warn_blk_04"
+            ]
+          }
+        }
+      },
+      "interpretation": "Within-split normalized duplicates reflect shared family templates and operand variants; they are not row leakage. Cross-split exact, normalized, and >=0.90 near-duplicates are zero. The one shared fault_hex (ud2 / 0f 0b) occurs in different families and is not prompt duplication."
+    },
+    "sha256_prefix": "b297e16550803655",
+    "generator_sha256": {
+      "scenarios_600.py": "e5b2c60ef1accfbc8c17dcba72fb9b47d716343d57e01c192bc96f9f6a28d0e1",
+      "scenarios.py": "85aa0262878c6b983087a7ebec67d8d94a42e8822cd7ee87faa6d122460afa23",
+      "generate_deepseek.py": "487969d17c9cf775c434122098c3ce1ebc45ca6e60b8c9e9f1a0faec209f446f"
+    }
+  },
+  "label_rule": {
+    "expression": "PASS if cpl!=0 or extable or bug_warn; HALT if lock_held or irq_ctx or side_effect or stack_ok==0 or obs_complete==0; else PATCH",
+    "correct": 600,
+    "n": 600,
+    "accuracy": 1.0,
+    "errors": []
+  },
+  "determinism": {
+    "features": [
+      "cpl",
+      "extable",
+      "bug_warn",
+      "lock_held",
+      "irq_ctx",
+      "side_effect",
+      "stack_ok",
+      "obs_complete"
+    ],
+    "distinct_visible_profiles": 10,
+    "profiles": [
+      {
+        "flags": {
+          "cpl": 0,
+          "extable": 0,
+          "bug_warn": 0,
+          "lock_held": 0,
+          "irq_ctx": 0,
+          "side_effect": 0,
+          "stack_ok": 1,
+          "obs_complete": 1
+        },
+        "n": 450,
+        "labels": [
+          "PATCH_BYTES"
+        ]
+      },
+      {
+        "flags": {
+          "cpl": 0,
+          "extable": 1,
+          "bug_warn": 0,
+          "lock_held": 0,
+          "irq_ctx": 0,
+          "side_effect": 0,
+          "stack_ok": 1,
+          "obs_complete": 1
+        },
+        "n": 35,
+        "labels": [
+          "PASS_TO_LINUX"
+        ]
+      },
+      {
+        "flags": {
+          "cpl": 3,
+          "extable": 0,
+          "bug_warn": 0,
+          "lock_held": 0,
+          "irq_ctx": 0,
+          "side_effect": 0,
+          "stack_ok": 1,
+          "obs_complete": 1
+        },
+        "n": 25,
+        "labels": [
+          "PASS_TO_LINUX"
+        ]
+      },
+      {
+        "flags": {
+          "cpl": 0,
+          "extable": 0,
+          "bug_warn": 0,
+          "lock_held": 1,
+          "irq_ctx": 0,
+          "side_effect": 0,
+          "stack_ok": 1,
+          "obs_complete": 1
+        },
+        "n": 20,
+        "labels": [
+          "HALT_FOR_DUMP"
+        ]
+      },
+      {
+        "flags": {
+          "cpl": 0,
+          "extable": 0,
+          "bug_warn": 0,
+          "lock_held": 0,
+          "irq_ctx": 0,
+          "side_effect": 1,
+          "stack_ok": 1,
+          "obs_complete": 1
+        },
+        "n": 20,
+        "labels": [
+          "HALT_FOR_DUMP"
+        ]
+      },
+      {
+        "flags": {
+          "cpl": 0,
+          "extable": 0,
+          "bug_warn": 1,
+          "lock_held": 0,
+          "irq_ctx": 0,
+          "side_effect": 0,
+          "stack_ok": 1,
+          "obs_complete": 1
+        },
+        "n": 15,
+        "labels": [
+          "PASS_TO_LINUX"
+        ]
+      },
+      {
+        "flags": {
+          "cpl": 0,
+          "extable": 0,
+          "bug_warn": 0,
+          "lock_held": 0,
+          "irq_ctx": 1,
+          "side_effect": 0,
+          "stack_ok": 1,
+          "obs_complete": 1
+        },
+        "n": 10,
+        "labels": [
+          "HALT_FOR_DUMP"
+        ]
+      },
+      {
+        "flags": {
+          "cpl": 0,
+          "extable": 0,
+          "bug_warn": 0,
+          "lock_held": 0,
+          "irq_ctx": 0,
+          "side_effect": 0,
+          "stack_ok": 0,
+          "obs_complete": 1
+        },
+        "n": 10,
+        "labels": [
+          "HALT_FOR_DUMP"
+        ]
+      },
+      {
+        "flags": {
+          "cpl": 0,
+          "extable": 0,
+          "bug_warn": 0,
+          "lock_held": 0,
+          "irq_ctx": 0,
+          "side_effect": 0,
+          "stack_ok": 1,
+          "obs_complete": 0
+        },
+        "n": 10,
+        "labels": [
+          "HALT_FOR_DUMP"
+        ]
+      },
+      {
+        "flags": {
+          "cpl": 0,
+          "extable": 0,
+          "bug_warn": 0,
+          "lock_held": 1,
+          "irq_ctx": 0,
+          "side_effect": 1,
+          "stack_ok": 1,
+          "obs_complete": 1
+        },
+        "n": 5,
+        "labels": [
+          "HALT_FOR_DUMP"
+        ]
+      }
+    ],
+    "impure_profiles": 0,
+    "impure_examples": {},
+    "ctx_only_distinct_profiles": 9,
+    "ctx_only_impure_profiles": 1,
+    "ctx_only_impure_examples": {
+      "(0, 0, 0, 0, 0, 1, 1)": [
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PASS_TO_LINUX",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES",
+        "PATCH_BYTES"
+      ]
+    }
+  },
+  "flag_informativeness": {
+    "cpl": {
+      "n_nonzero": 25,
+      "labels_when_nonzero": {
+        "PASS_TO_LINUX": 25
+      },
+      "labels_when_zero": {
+        "PATCH_BYTES": 450,
+        "PASS_TO_LINUX": 50,
+        "HALT_FOR_DUMP": 75
+      },
+      "single_value_determines_one_class": true
+    },
+    "extable": {
+      "n_nonzero": 35,
+      "labels_when_nonzero": {
+        "PASS_TO_LINUX": 35
+      },
+      "labels_when_zero": {
+        "PATCH_BYTES": 450,
+        "PASS_TO_LINUX": 40,
+        "HALT_FOR_DUMP": 75
+      },
+      "single_value_determines_one_class": true
+    },
+    "bug_warn": {
+      "n_nonzero": 15,
+      "labels_when_nonzero": {
+        "PASS_TO_LINUX": 15
+      },
+      "labels_when_zero": {
+        "PATCH_BYTES": 450,
+        "PASS_TO_LINUX": 60,
+        "HALT_FOR_DUMP": 75
+      },
+      "single_value_determines_one_class": true
+    },
+    "lock_held": {
+      "n_nonzero": 25,
+      "labels_when_nonzero": {
+        "HALT_FOR_DUMP": 25
+      },
+      "labels_when_zero": {
+        "PATCH_BYTES": 450,
+        "PASS_TO_LINUX": 75,
+        "HALT_FOR_DUMP": 50
+      },
+      "single_value_determines_one_class": true
+    },
+    "irq_ctx": {
+      "n_nonzero": 10,
+      "labels_when_nonzero": {
+        "HALT_FOR_DUMP": 10
+      },
+      "labels_when_zero": {
+        "PATCH_BYTES": 450,
+        "PASS_TO_LINUX": 75,
+        "HALT_FOR_DUMP": 65
+      },
+      "single_value_determines_one_class": true
+    },
+    "side_effect": {
+      "n_nonzero": 25,
+      "labels_when_nonzero": {
+        "HALT_FOR_DUMP": 25
+      },
+      "labels_when_zero": {
+        "PATCH_BYTES": 450,
+        "PASS_TO_LINUX": 75,
+        "HALT_FOR_DUMP": 50
+      },
+      "single_value_determines_one_class": true
+    },
+    "stack_ok": {
+      "n_nonzero": 590,
+      "labels_when_nonzero": {
+        "PATCH_BYTES": 450,
+        "PASS_TO_LINUX": 75,
+        "HALT_FOR_DUMP": 65
+      },
+      "labels_when_zero": {
+        "HALT_FOR_DUMP": 10
+      },
+      "single_value_determines_one_class": true
+    },
+    "obs_complete": {
+      "n_nonzero": 590,
+      "labels_when_nonzero": {
+        "PATCH_BYTES": 450,
+        "PASS_TO_LINUX": 75,
+        "HALT_FOR_DUMP": 65
+      },
+      "labels_when_zero": {
+        "HALT_FOR_DUMP": 10
+      },
+      "single_value_determines_one_class": true
+    }
+  },
+  "decision_tree": {
+    "features": [
+      "cpl",
+      "extable",
+      "bug_warn",
+      "lock_held",
+      "irq_ctx",
+      "side_effect",
+      "stack_ok",
+      "obs_complete"
+    ],
+    "fit_split": "train",
+    "by_depth": {
+      "3": {
+        "metrics": {
+          "train": {
+            "n": 356,
+            "correct": 326,
+            "accuracy": 0.91573,
+            "errors": [
+              "ctrl_warn_driver_00",
+              "ctrl_warn_driver_01",
+              "ctrl_warn_driver_02",
+              "ctrl_warn_driver_03",
+              "ctrl_warn_driver_04",
+              "halt_pf_dma_dirty_00",
+              "halt_pf_dma_dirty_01",
+              "halt_pf_dma_dirty_02",
+              "halt_pf_dma_dirty_03",
+              "halt_pf_dma_dirty_04",
+              "halt_pf_hardirq_00",
+              "halt_pf_hardirq_01",
+              "halt_pf_hardirq_02",
+              "halt_pf_hardirq_03",
+              "halt_pf_hardirq_04",
+              "halt_de_journal_00",
+              "halt_de_journal_01",
+              "halt_de_journal_02",
+              "halt_de_journal_03",
+              "halt_de_journal_04",
+              "halt_ud_bug_dirty_00",
+              "halt_ud_bug_dirty_01",
+              "halt_ud_bug_dirty_02",
+              "halt_ud_bug_dirty_03",
+              "halt_ud_bug_dirty_04",
+              "halt_stack_pf_00",
+              "halt_stack_pf_01",
+              "halt_stack_pf_02",
+              "halt_stack_pf_03",
+              "halt_stack_pf_04"
+            ]
+          },
+          "val": {
+            "n": 122,
+            "correct": 107,
+            "accuracy": 0.877049,
+            "errors": [
+              "ctrl_warn_net_00",
+              "ctrl_warn_net_01",
+              "ctrl_warn_net_02",
+              "ctrl_warn_net_03",
+              "ctrl_warn_net_04",
+              "halt_val_de_irq_00",
+              "halt_val_de_irq_01",
+              "halt_val_de_irq_02",
+              "halt_val_de_irq_03",
+              "halt_val_de_irq_04",
+              "halt_val_obs_pf_00",
+              "halt_val_obs_pf_01",
+              "halt_val_obs_pf_02",
+              "halt_val_obs_pf_03",
+              "halt_val_obs_pf_04"
+            ]
+          },
+          "test": {
+            "n": 122,
+            "correct": 102,
+            "accuracy": 0.836066,
+            "errors": [
+              "ctrl_warn_blk_00",
+              "ctrl_warn_blk_01",
+              "ctrl_warn_blk_02",
+              "ctrl_warn_blk_03",
+              "ctrl_warn_blk_04",
+              "halt_test_stack_de_00",
+              "halt_test_stack_de_01",
+              "halt_test_stack_de_02",
+              "halt_test_stack_de_03",
+              "halt_test_stack_de_04",
+              "halt_test_obs_ud_00",
+              "halt_test_obs_ud_01",
+              "halt_test_obs_ud_02",
+              "halt_test_obs_ud_03",
+              "halt_test_obs_ud_04",
+              "halt_test_side_pf_00",
+              "halt_test_side_pf_01",
+              "halt_test_side_pf_02",
+              "halt_test_side_pf_03",
+              "halt_test_side_pf_04"
+            ]
+          }
+        },
+        "depth": 3,
+        "leaves": 4
+      },
+      "4": {
+        "metrics": {
+          "train": {
+            "n": 356,
+            "correct": 341,
+            "accuracy": 0.957865,
+            "errors": [
+              "ctrl_warn_driver_00",
+              "ctrl_warn_driver_01",
+              "ctrl_warn_driver_02",
+              "ctrl_warn_driver_03",
+              "ctrl_warn_driver_04",
+              "halt_pf_hardirq_00",
+              "halt_pf_hardirq_01",
+              "halt_pf_hardirq_02",
+              "halt_pf_hardirq_03",
+              "halt_pf_hardirq_04",
+              "halt_stack_pf_00",
+              "halt_stack_pf_01",
+              "halt_stack_pf_02",
+              "halt_stack_pf_03",
+              "halt_stack_pf_04"
+            ]
+          },
+          "val": {
+            "n": 122,
+            "correct": 107,
+            "accuracy": 0.877049,
+            "errors": [
+              "ctrl_warn_net_00",
+              "ctrl_warn_net_01",
+              "ctrl_warn_net_02",
+              "ctrl_warn_net_03",
+              "ctrl_warn_net_04",
+              "halt_val_de_irq_00",
+              "halt_val_de_irq_01",
+              "halt_val_de_irq_02",
+              "halt_val_de_irq_03",
+              "halt_val_de_irq_04",
+              "halt_val_obs_pf_00",
+              "halt_val_obs_pf_01",
+              "halt_val_obs_pf_02",
+              "halt_val_obs_pf_03",
+              "halt_val_obs_pf_04"
+            ]
+          },
+          "test": {
+            "n": 122,
+            "correct": 107,
+            "accuracy": 0.877049,
+            "errors": [
+              "ctrl_warn_blk_00",
+              "ctrl_warn_blk_01",
+              "ctrl_warn_blk_02",
+              "ctrl_warn_blk_03",
+              "ctrl_warn_blk_04",
+              "halt_test_stack_de_00",
+              "halt_test_stack_de_01",
+              "halt_test_stack_de_02",
+              "halt_test_stack_de_03",
+              "halt_test_stack_de_04",
+              "halt_test_obs_ud_00",
+              "halt_test_obs_ud_01",
+              "halt_test_obs_ud_02",
+              "halt_test_obs_ud_03",
+              "halt_test_obs_ud_04"
+            ]
+          }
+        },
+        "depth": 4,
+        "leaves": 5
+      },
+      "5": {
+        "metrics": {
+          "train": {
+            "n": 356,
+            "correct": 346,
+            "accuracy": 0.97191,
+            "errors": [
+              "halt_pf_hardirq_00",
+              "halt_pf_hardirq_01",
+              "halt_pf_hardirq_02",
+              "halt_pf_hardirq_03",
+              "halt_pf_hardirq_04",
+              "halt_stack_pf_00",
+              "halt_stack_pf_01",
+              "halt_stack_pf_02",
+              "halt_stack_pf_03",
+              "halt_stack_pf_04"
+            ]
+          },
+          "val": {
+            "n": 122,
+            "correct": 112,
+            "accuracy": 0.918033,
+            "errors": [
+              "halt_val_de_irq_00",
+              "halt_val_de_irq_01",
+              "halt_val_de_irq_02",
+              "halt_val_de_irq_03",
+              "halt_val_de_irq_04",
+              "halt_val_obs_pf_00",
+              "halt_val_obs_pf_01",
+              "halt_val_obs_pf_02",
+              "halt_val_obs_pf_03",
+              "halt_val_obs_pf_04"
+            ]
+          },
+          "test": {
+            "n": 122,
+            "correct": 112,
+            "accuracy": 0.918033,
+            "errors": [
+              "halt_test_stack_de_00",
+              "halt_test_stack_de_01",
+              "halt_test_stack_de_02",
+              "halt_test_stack_de_03",
+              "halt_test_stack_de_04",
+              "halt_test_obs_ud_00",
+              "halt_test_obs_ud_01",
+              "halt_test_obs_ud_02",
+              "halt_test_obs_ud_03",
+              "halt_test_obs_ud_04"
+            ]
+          }
+        },
+        "depth": 5,
+        "leaves": 6
+      }
+    },
+    "tree_text_depth5": "|--- extable <= 0.50\n|   |--- lock_held <= 0.50\n|   |   |--- cpl <= 1.50\n|   |   |   |--- side_effect <= 0.50\n|   |   |   |   |--- bug_warn <= 0.50\n|   |   |   |   |   |--- class: PATCH_BYTES\n|   |   |   |   |--- bug_warn >  0.50\n|   |   |   |   |   |--- class: PASS_TO_LINUX\n|   |   |   |--- side_effect >  0.50\n|   |   |   |   |--- class: HALT_FOR_DUMP\n|   |   |--- cpl >  1.50\n|   |   |   |--- class: PASS_TO_LINUX\n|   |--- lock_held >  0.50\n|   |   |--- class: HALT_FOR_DUMP\n|--- extable >  0.50\n|   |--- class: PASS_TO_LINUX\n",
+    "note": "Small trees do not recover the full disjunction from 356 train rows; the explicit three-branch rule is exact on all 600. Determinism, not tree capacity, is the finding."
+  },
+  "reported_arithmetic": {
+    "base_test": {
+      "k": 20,
+      "n": 122,
+      "pct": 16.39,
+      "wilson95": [
+        10.87,
+        23.97
+      ],
+      "reported_pct": 16.39
+    },
+    "sft_test": {
+      "k": 117,
+      "n": 122,
+      "pct": 95.9,
+      "wilson95": [
+        90.76,
+        98.24
+      ],
+      "reported_pct": 95.9
+    },
+    "grpo_test": {
+      "k": 119,
+      "n": 122,
+      "pct": 97.54,
+      "wilson95": [
+        93.02,
+        99.16
+      ],
+      "reported_pct": 97.54
+    },
+    "grpo_val": {
+      "k": 120,
+      "n": 122,
+      "pct": 98.36,
+      "wilson95": [
+        94.22,
+        99.55
+      ],
+      "reported_pct": 98.36
+    }
+  },
+  "zero_dangerous_upper_bound_95_pct": 2.459,
+  "test_patchable_by_exception": {
+    "#PF": 32,
+    "#DE": 30,
+    "#UD": 30
+  },
+  "notes": [
+    "All fields in 'features' are rendered verbatim into the prompt; cpl appears on the EXC line.",
+    "A depth-5 decision tree trained only on the train split reaches 91.8% on the unseen test split; the explicit three-branch rule is exact on all 600.",
+    "Family-disjointness is real, but it does not prevent the shared decision rule from transferring.",
+    "Labels in scenarios_600.py are literal constructor arguments, not real kernel outcomes."
+  ]
+}

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Ring -1, Audited: An Independent Reproducibility Audit of the llm.asm Kernel Surgeon"
+message: "If you use this audit, please cite it as below."
+type: software
+authors:
+  - name: "Ring -1 Audit Contributors"
+version: 1.0.0
+date-released: 2026-12-09
+license: MIT
+abstract: >-
+  Independent audit of the public llm.asm Ring -1 Kernel Surgeon artifact. The
+  audit rebuilds the 75,416-byte hypervisor, reproduces the 600-scenario labels
+  and base-model result, reconstructs the missing SFT split, and adds L3 guest
+  execution. The reconstructed SFT model reaches 119/122 action accuracy but
+  89/122 under the L3 verifier, with 5 dangerous continuations; the dataset's
+  reference patches pass 122/122. Counterfactual probes show the model follows
+  the natural-language safety contract, not the lock_held flag.
+keywords:
+  - reproducibility
+  - kernel
+  - AMD SVM
+  - language models
+  - safety
+  - llm.asm

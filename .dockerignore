@@ -1,0 +1,10 @@
+.venv
+artifacts
+runs
+results
+fig
+.pytest_cache
+__pycache__
+*.pyc
+*.log
+.git

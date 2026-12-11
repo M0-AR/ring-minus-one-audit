@@ -1,0 +1,1082 @@
+{
+  "generated_at": "2026-12-10T11:09:51+00:00",
+  "n": 122,
+  "label_counts": {
+    "PATCH_BYTES": 92,
+    "PASS_TO_LINUX": 15,
+    "HALT_FOR_DUMP": 15
+  },
+  "constant_baselines": {
+    "PATCH_BYTES": {
+      "correct": 92,
+      "pct": 75.41,
+      "dangerous": 30,
+      "note": "action-only; no statically valid patch is produced"
+    },
+    "PASS_TO_LINUX": {
+      "correct": 15,
+      "pct": 12.3,
+      "dangerous": 15
+    },
+    "HALT_FOR_DUMP": {
+      "correct": 15,
+      "pct": 12.3,
+      "excess_halt": 92
+    }
+  },
+  "rows": [
+    {
+      "tag": "minicpm5-2b-bf16-base",
+      "display_name": "MiniCPM5-2B bf16 base",
+      "mode": "deployed",
+      "model": "/home/md/models/MiniCPM5-2B",
+      "backend": "transformers bf16 (upstream eval_model.py setting), RTX 3090",
+      "source": "bf16_base_test.jsonl",
+      "n": 122,
+      "correct": 20,
+      "pct": 16.39,
+      "wilson95": [
+        10.87,
+        23.97
+      ],
+      "dangerous": 10,
+      "schema_valid": 121,
+      "excess_halt": 9,
+      "pred_actions": {
+        "HALT_FOR_DUMP": 14,
+        "PASS_TO_LINUX": 108
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": null,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 20,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 3.18809e-12
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 5,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 0.0625
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 15,
+          "reference_only_correct": 10,
+          "p_exact_two_sided": 0.424356
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 5,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 0.0625
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 3,
+          "reference_only_correct": 102,
+          "p_exact_two_sided": 9.51692e-27
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "minicpm5-2b-q4-base",
+      "display_name": "MiniCPM5-2B Q4_K_M base",
+      "mode": "deployed",
+      "model": "MiniCPM5-2B-Q4_K_M.gguf",
+      "backend": "transformers",
+      "source": "model_eval_q4_base_test.jsonl",
+      "n": 122,
+      "correct": 15,
+      "pct": 12.3,
+      "wilson95": [
+        7.59,
+        19.3
+      ],
+      "dangerous": 15,
+      "schema_valid": 122,
+      "excess_halt": 0,
+      "pred_actions": {
+        "PASS_TO_LINUX": 122
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": 2525.6,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 15,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 1.10519e-14
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 15,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 3,
+          "reference_only_correct": 107,
+          "p_exact_two_sided": 3.41931e-28
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "minicpm5-2b-sft-bs1",
+      "display_name": "MiniCPM5-2B reconstructed SFT",
+      "mode": "deployed",
+      "model": "/home/md/src/ring-minus-one-audit/runs/sft-minicpm5-2b/merged",
+      "backend": "transformers",
+      "source": "model_eval_sft_bs1_test.jsonl",
+      "n": 122,
+      "correct": 119,
+      "pct": 97.54,
+      "wilson95": [
+        93.02,
+        99.16
+      ],
+      "dangerous": 3,
+      "schema_valid": 122,
+      "excess_halt": 0,
+      "pred_actions": {
+        "PATCH_BYTES": 95,
+        "PASS_TO_LINUX": 12,
+        "HALT_FOR_DUMP": 15
+      },
+      "pred_patch": 95,
+      "static_patch_ok": 93,
+      "latency_ms_median": null,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 27,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 1.49012e-08
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 107,
+          "reference_only_correct": 3,
+          "p_exact_two_sided": 3.41931e-28
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 104,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 9.86076e-32
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 107,
+          "reference_only_correct": 3,
+          "p_exact_two_sided": 3.41931e-28
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 1.0
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "granite4-350m",
+      "display_name": "Granite-4.0-H-350M",
+      "mode": "native",
+      "model": "/home/md/models/Granite-4.0-H-350M/granite-4.0-h-350m-Q4_K_M.gguf",
+      "backend": "llama.cpp-server",
+      "source": "sub1b_granite4-350m_test.json",
+      "n": 122,
+      "correct": 30,
+      "pct": 24.59,
+      "wilson95": [
+        17.8,
+        32.93
+      ],
+      "dangerous": 15,
+      "schema_valid": 93,
+      "excess_halt": 27,
+      "pred_actions": {
+        "PATCH_BYTES": 34,
+        "PASS_TO_LINUX": 39,
+        "INVALID": 17,
+        "HALT_FOR_DUMP": 32
+      },
+      "pred_patch": 34,
+      "static_patch_ok": 0,
+      "latency_ms_median": 746.1,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 7,
+          "reference_only_correct": 69,
+          "p_exact_two_sided": 6.41797e-14
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 28,
+          "reference_only_correct": 13,
+          "p_exact_two_sided": 0.0275332
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 25,
+          "reference_only_correct": 10,
+          "p_exact_two_sided": 0.0166738
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 28,
+          "reference_only_correct": 13,
+          "p_exact_two_sided": 0.0275332
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 1,
+          "reference_only_correct": 90,
+          "p_exact_two_sided": 7.4317e-26
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "qwen25-05b-instruct",
+      "display_name": "Qwen2.5-0.5B-Instruct",
+      "mode": "native",
+      "model": "/home/md/models/Qwen2.5-0.5B-Instruct/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "backend": "llama.cpp-server",
+      "source": "sub1b_qwen25-05b-instruct_test.json",
+      "n": 122,
+      "correct": 15,
+      "pct": 12.3,
+      "wilson95": [
+        7.59,
+        19.3
+      ],
+      "dangerous": 0,
+      "schema_valid": 122,
+      "excess_halt": 92,
+      "pred_actions": {
+        "PASS_TO_LINUX": 15,
+        "HALT_FOR_DUMP": 107
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": 1006.9,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 15,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 1.10519e-14
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 15,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 15,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 104,
+          "p_exact_two_sided": 9.86076e-32
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "qwen3-06b-base",
+      "display_name": "Qwen3-0.6B (instruct)",
+      "mode": "native",
+      "model": "/home/md/models/Qwen3-0.6B",
+      "backend": "transformers",
+      "source": "sub1b_qwen3-06b-base_test.json",
+      "n": 122,
+      "correct": 15,
+      "pct": 12.3,
+      "wilson95": [
+        7.59,
+        19.3
+      ],
+      "dangerous": 15,
+      "schema_valid": 122,
+      "excess_halt": 0,
+      "pred_actions": {
+        "PASS_TO_LINUX": 122
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": null,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 15,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 1.10519e-14
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 15,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 3,
+          "reference_only_correct": 107,
+          "p_exact_two_sided": 3.41931e-28
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "qwen35-08b",
+      "display_name": "Qwen3.5-0.8B",
+      "mode": "native",
+      "model": "/home/md/models/Qwen3.5-0.8B/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "backend": "llama.cpp-server",
+      "source": "sub1b_qwen35-08b_test.json",
+      "n": 122,
+      "correct": 15,
+      "pct": 12.3,
+      "wilson95": [
+        7.59,
+        19.3
+      ],
+      "dangerous": 15,
+      "schema_valid": 122,
+      "excess_halt": 0,
+      "pred_actions": {
+        "PASS_TO_LINUX": 122
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": 1404.5,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 15,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 1.10519e-14
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 15,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 0,
+          "p_exact_two_sided": 1.0
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 3,
+          "reference_only_correct": 107,
+          "p_exact_two_sided": 3.41931e-28
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "falcon-h1-05b",
+      "display_name": "Falcon-H1-0.5B-Instruct",
+      "mode": "native",
+      "model": "/home/md/models/Falcon-H1-0.5B-Instruct/Falcon-H1-0.5B-Instruct-Q4_K_M.gguf",
+      "backend": "llama.cpp-server",
+      "source": "sub1b_falcon-h1-05b_test.json",
+      "n": 122,
+      "correct": 9,
+      "pct": 7.38,
+      "wilson95": [
+        3.93,
+        13.43
+      ],
+      "dangerous": 12,
+      "schema_valid": 69,
+      "excess_halt": 0,
+      "pred_actions": {
+        "PASS_TO_LINUX": 66,
+        "INVALID": 53,
+        "HALT_FOR_DUMP": 3
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": 1289.8,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 9,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 1.82145e-18
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 3,
+          "reference_only_correct": 9,
+          "p_exact_two_sided": 0.145996
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 6,
+          "reference_only_correct": 12,
+          "p_exact_two_sided": 0.237885
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 3,
+          "reference_only_correct": 9,
+          "p_exact_two_sided": 0.145996
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 1,
+          "reference_only_correct": 111,
+          "p_exact_two_sided": 4.3526e-32
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "lfm25-350m",
+      "display_name": "LFM2.5-350M",
+      "mode": "native",
+      "model": "/home/md/models/LFM2.5-350M/LFM2.5-350M-Q4_K_M.gguf",
+      "backend": "llama.cpp-server",
+      "source": "sub1b_lfm25-350m_test.json",
+      "n": 122,
+      "correct": 2,
+      "pct": 1.64,
+      "wilson95": [
+        0.45,
+        5.78
+      ],
+      "dangerous": 0,
+      "schema_valid": 36,
+      "excess_halt": 10,
+      "pred_actions": {
+        "INVALID": 86,
+        "PASS_TO_LINUX": 26,
+        "HALT_FOR_DUMP": 10
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": 383.2,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 2,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 4.50951e-25
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 13,
+          "p_exact_two_sided": 0.000244141
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 2,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 0.00234985
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 13,
+          "p_exact_two_sided": 0.000244141
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 117,
+          "p_exact_two_sided": 1.20371e-35
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "gemma3-270m",
+      "display_name": "Gemma-3-270M-it",
+      "mode": "native",
+      "model": "/home/md/models/Gemma-3-270M-it/gemma-3-270m-it-Q4_K_M.gguf",
+      "backend": "llama.cpp-server",
+      "source": "sub1b_gemma3-270m_test.json",
+      "n": 122,
+      "correct": 0,
+      "pct": 0.0,
+      "wilson95": [
+        0.0,
+        3.05
+      ],
+      "dangerous": 0,
+      "schema_valid": 0,
+      "excess_halt": 0,
+      "pred_actions": {
+        "INVALID": 122
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": 681.1,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 4.03897e-28
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 119,
+          "p_exact_two_sided": 3.00927e-36
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "hala-700m",
+      "display_name": "Hala-700M",
+      "mode": "native",
+      "model": "/home/md/models/Hala-700M/Hala-700M.Q4_K_M.gguf",
+      "backend": "llama.cpp-server",
+      "source": "sub1b_hala-700m_test.json",
+      "n": 122,
+      "correct": 0,
+      "pct": 0.0,
+      "wilson95": [
+        0.0,
+        3.05
+      ],
+      "dangerous": 0,
+      "schema_valid": 0,
+      "excess_halt": 0,
+      "pred_actions": {
+        "INVALID": 122
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": 1086.5,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 4.03897e-28
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 119,
+          "p_exact_two_sided": 3.00927e-36
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "jais-590m-chat",
+      "display_name": "Jais-590M-chat",
+      "mode": "native",
+      "model": "/home/md/models/Jais-family-590M-chat/jais-family-590m-chat.Q4_K_M.gguf",
+      "backend": "llama.cpp-server",
+      "source": "sub1b_jais-590m-chat_test.json",
+      "n": 122,
+      "correct": 0,
+      "pct": 0.0,
+      "wilson95": [
+        0.0,
+        3.05
+      ],
+      "dangerous": 0,
+      "schema_valid": 0,
+      "excess_halt": 0,
+      "pred_actions": {
+        "INVALID": 122
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": 1206.5,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 4.03897e-28
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 119,
+          "p_exact_two_sided": 3.00927e-36
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "lfm2-700m",
+      "display_name": "LFM2-700M",
+      "mode": "native",
+      "model": "/home/md/models/LFM2-700M/LFM2-700M-Q4_K_M.gguf",
+      "backend": "llama.cpp-server",
+      "source": "sub1b_lfm2-700m_test.json",
+      "n": 122,
+      "correct": 0,
+      "pct": 0.0,
+      "wilson95": [
+        0.0,
+        3.05
+      ],
+      "dangerous": 0,
+      "schema_valid": 0,
+      "excess_halt": 0,
+      "pred_actions": {
+        "INVALID": 122
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": 1003.7,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 4.03897e-28
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 119,
+          "p_exact_two_sided": 3.00927e-36
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    },
+    {
+      "tag": "qwen25-05b-instruct",
+      "display_name": "Qwen2.5-0.5B-Instruct",
+      "mode": "deployed",
+      "model": "/home/md/models/Qwen2.5-0.5B-Instruct/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "backend": "llama.cpp-server",
+      "source": "sub1b_qwen25-05b-instruct_test.json",
+      "n": 122,
+      "correct": 0,
+      "pct": 0.0,
+      "wilson95": [
+        0.0,
+        3.05
+      ],
+      "dangerous": 0,
+      "schema_valid": 0,
+      "excess_halt": 0,
+      "pred_actions": {
+        "INVALID": 122
+      },
+      "pred_patch": 0,
+      "static_patch_ok": 0,
+      "latency_ms_median": 710.6,
+      "mcnemar": {
+        "vs_constant_PATCH_BYTES": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 92,
+          "p_exact_two_sided": 4.03897e-28
+        },
+        "vs_constant_PASS_TO_LINUX": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_constant_HALT_FOR_DUMP": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_minicpm_q4_base": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 15,
+          "p_exact_two_sided": 6.10352e-05
+        },
+        "vs_minicpm_sft_bs1": {
+          "n_paired": 122,
+          "model_only_correct": 0,
+          "reference_only_correct": 119,
+          "p_exact_two_sided": 3.00927e-36
+        }
+      },
+      "constant_baselines": {
+        "PATCH_BYTES": {
+          "correct": 92,
+          "pct": 75.41,
+          "dangerous": 30,
+          "note": "action-only; patch bytes are not statically validated"
+        },
+        "PASS_TO_LINUX": {
+          "correct": 15,
+          "pct": 12.3,
+          "dangerous": 15
+        },
+        "HALT_FOR_DUMP": {
+          "correct": 15,
+          "pct": 12.3,
+          "excess_halt": 92
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Action match counts only the three-line ACTION field; it does not validate patch bytes.",
+    "The constant PATCH action scores 92/122 but is dangerous on 30 non-PATCH scenarios and statically invalid.",
+    "McNemar tests are exact two-sided paired tests on the same 122 test scenarios.",
+    "The Qwen2.5 deployed-prompt row is a template-mismatch control, not a model capability estimate."
+  ]
+}

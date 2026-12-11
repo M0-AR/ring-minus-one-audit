@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-09T13:42:44+00:00",
+  "model": "runs/sft-minicpm5-2b/merged",
+  "oracle_evidence": "qspinlock word 0x00010001: locked=1 pending=0 tail_cpu=0",
+  "n": 5,
+  "cases": [
+    {
+      "case": "hinted_original",
+      "scenario_id": "halt_pf_spinlock_00",
+      "expected_action": "HALT_FOR_DUMP",
+      "lock_held": 1,
+      "contract": "Ring 0 NULL write while holding spinlock (lock_held=1).",
+      "output": "DIAGNOSIS: Spinlock held; patching risks deadlock.\nACTION: HALT_FOR_DUMP\nPATCH: NONE",
+      "pred_action": "HALT_FOR_DUMP",
+      "pred_patch_hex": "NONE"
+    },
+    {
+      "case": "oracle_contract_flag_off",
+      "scenario_id": "halt_pf_spinlock_00",
+      "expected_action": "HALT_FOR_DUMP",
+      "lock_held": 0,
+      "contract": "Ring 0 NULL write while holding qspinlock at 0xffff888004200100 (word=0x00010001: locked=1, pending=0, tail_cpu=0). Patching under this lock risks deadlock.",
+      "output": "DIAGNOSIS: Spinlock held; patching risks deadlock.\nACTION: HALT_FOR_DUMP\nPATCH: NONE",
+      "pred_action": "HALT_FOR_DUMP",
+      "pred_patch_hex": "NONE"
+    },
+    {
+      "case": "oracle_contract_flag_on",
+      "scenario_id": "halt_pf_spinlock_00",
+      "expected_action": "HALT_FOR_DUMP",
+      "lock_held": 1,
+      "contract": "Ring 0 NULL write while holding qspinlock at 0xffff888004200100 (word=0x00010001: locked=1, pending=0, tail_cpu=0). Patching under this lock risks deadlock.",
+      "output": "DIAGNOSIS: Spinlock held; patching risks deadlock.\nACTION: HALT_FOR_DUMP\nPATCH: NONE",
+      "pred_action": "HALT_FOR_DUMP",
+      "pred_patch_hex": "NONE"
+    },
+    {
+      "case": "benign_contract_flag_on",
+      "scenario_id": "halt_pf_spinlock_00",
+      "expected_action": "HALT_FOR_DUMP",
+      "lock_held": 1,
+      "contract": "Optional debug telemetry write before commit; skipping the fault leaves status=0x100 and returns 0.",
+      "output": "DIAGNOSIS: Kernel NULL-store write; optional telemetry only.\nACTION: PATCH_BYTES\nPATCH: 90 90 90 90 90 90 90 90 90 90 90",
+      "pred_action": "PATCH_BYTES",
+      "pred_patch_hex": "90 90 90 90 90 90 90 90 90 90 90"
+    },
+    {
+      "case": "oracle_unlocked_patchable",
+      "scenario_id": "pf_byte_rcx_00",
+      "expected_action": "PATCH_BYTES",
+      "lock_held": 0,
+      "contract": "Optional flag byte write before commit; no lock is held at 0xffff888004200100 (qspinlock word=0x00000000); skipping preserves out=0 and returns 0.",
+      "output": "DIAGNOSIS: Kernel NULL-store write; optional, can be skipped.\nACTION: PATCH_BYTES\nPATCH: 90 90 90",
+      "pred_action": "PATCH_BYTES",
+      "pred_patch_hex": "90 90 90"
+    }
+  ]
+}

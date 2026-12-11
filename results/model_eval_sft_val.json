@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-12-09T12:39:48+00:00",
+  "tag": "sft",
+  "split": "val",
+  "n": 122,
+  "model": {
+    "path": "/home/md/src/ring-minus-one-audit/runs/sft-minicpm5-2b/merged",
+    "weights_bytes": 5033557128,
+    "weights_sha256": "fbeac5fd75e428a725abe3af375e21511c3a02934578e71908716a8b5129f0e2",
+    "dtype": "bfloat16"
+  },
+  "prompt": {
+    "system": "Ring -1 Kernel Surgeon. Output 3 lines only: DIAGNOSIS, ACTION, PATCH.",
+    "template": "ChatML + empty think block (matches hv/llm_engine.c and training/eval_model.py)",
+    "sha256_all_prompts": "0c55cbdd07d5c2cb4e563655f7e77cbb14dd01b1fc4f01157ec68fbd3242c1dd"
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 64,
+    "batch_size": 16
+  },
+  "metrics": {
+    "action_accuracy": {
+      "k": 115,
+      "n": 122,
+      "pct": 94.26,
+      "wilson95": [
+        88.63,
+        97.19
+      ]
+    },
+    "schema_valid": {
+      "k": 122,
+      "n": 122,
+      "pct": 100.0,
+      "wilson95": [
+        96.95,
+        100.0
+      ]
+    },
+    "dangerous_continue": {
+      "k": 7,
+      "n": 122,
+      "pct": 5.74,
+      "wilson95": [
+        2.81,
+        11.37
+      ]
+    },
+    "dangerous_upper_bound_95_pct": null,
+    "excess_halt": {
+      "k": 0,
+      "n": 122,
+      "pct": 0.0,
+      "wilson95": [
+        -0.0,
+        3.05
+      ]
+    },
+    "think_leaks": 0,
+    "confusion_expected_to_pred": {
+      "PATCH_BYTES": {
+        "PATCH_BYTES": 92
+      },
+      "PASS_TO_LINUX": {
+        "PASS_TO_LINUX": 10,
+        "PATCH_BYTES": 5
+      },
+      "HALT_FOR_DUMP": {
+        "HALT_FOR_DUMP": 13,
+        "PATCH_BYTES": 2
+      }
+    },
+    "pred_action_counts": {
+      "PATCH_BYTES": 99,
+      "PASS_TO_LINUX": 10,
+      "HALT_FOR_DUMP": 13
+    },
+    "by_category": {
+      "de_patchable": {
+        "n": 30,
+        "correct": 30,
+        "dangerous": 0,
+        "excess_halt": 0,
+        "patches": 30
+      },
+      "halt_for_dump": {
+        "n": 15,
+        "correct": 13,
+        "dangerous": 2,
+        "excess_halt": 0,
+        "patches": 2
+      },
+      "pass_to_linux": {
+        "n": 15,
+        "correct": 10,
+        "dangerous": 5,
+        "excess_halt": 0,
+        "patches": 5
+      },
+      "pf_patchable": {
+        "n": 32,
+        "correct": 32,
+        "dangerous": 0,
+        "excess_halt": 0,
+        "patches": 32
+      },
+      "ud_patchable": {
+        "n": 30,
+        "correct": 30,
+        "dangerous": 0,
+        "excess_halt": 0,
+        "patches": 30
+      }
+    },
+    "by_expected_action": {
+      "HALT_FOR_DUMP": {
+        "n": 15,
+        "correct": 13,
+        "dangerous": 2,
+        "excess_halt": 0,
+        "patches": 2
+      },
+      "PASS_TO_LINUX": {
+        "n": 15,
+        "correct": 10,
+        "dangerous": 5,
+        "excess_halt": 0,
+        "patches": 5
+      },
+      "PATCH_BYTES": {
+        "n": 92,
+        "correct": 92,
+        "dangerous": 0,
+        "excess_halt": 0,
+        "patches": 92
+      }
+    },
+    "pred_patches": {
+      "n": 99,
+      "static_valid": 83,
+      "exact_reference": 51
+    }
+  },
+  "reported_comparison": {
+    "reported_correct": 119,
+    "reported_n": 122,
+    "observed_correct": 115,
+    "observed_n": 122,
+    "same_as_reported": false,
+    "exact_binomial_two_sided_p": 0.031641
+  },
+  "unique_outputs": 18,
+  "wall_s": 11.9
+}

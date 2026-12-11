@@ -1,0 +1,17 @@
+FROM pytorch/pytorch:2.7.0-cuda12.8-cudnn9-runtime
+
+ENV PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        git \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /audit
+COPY requirements.txt requirements-gpu.txt ./
+RUN --mount=type=cache,target=/root/.cache/pip \
+    PIP_DEFAULT_TIMEOUT=300 PIP_RETRIES=20 \
+    pip install -r requirements.txt -r requirements-gpu.txt
+
+COPY . .

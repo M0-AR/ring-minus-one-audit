@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#05080b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence cockpit — Ring −1, Audited</title>
+<meta name="description" content="The audit's exact numbers: action accuracy versus KVM execution, tier breakdown, model ladder, and dangerous cases.">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">R−1</span> Ring −1, Audited</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="index.html">Overview</a><a href="dashboard.html">Dashboard</a><a href="scenarios.html">Cases</a><a href="verifier.html">Verifier</a><a href="atlas.html">3D Atlas</a><a href="game.html">Game</a><a href="academy.html">Academy</a><a href="business.html">Business</a><a href="evidence.html">Evidence</a>
+      <span class="nav-cta"><a href="../preview.html">Live demo</a></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Evidence cockpit</p>
+      <h1>The numbers, before the narrative.</h1>
+      <p class="lead">Every figure here is loaded from the audit’s generated JSON. The test split is 122 held-out scenarios; the reference control is the dataset’s own patches.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="kpis" id="kpis" aria-live="polite"></div>
+      <div class="grid-2" style="margin-top:18px">
+        <div class="card">
+          <div class="kicker">Score ladder</div>
+          <h3>Action accuracy vs. execution</h3>
+          <p class="small muted">A bar is a score, not a safety guarantee. The reference control is shown to prove the harness is not the failure.</p>
+          <div id="model-ladder" style="margin-top:18px"></div>
+          <div class="legend" style="margin-top:16px"><span><i class="dot mint"></i> KVM execution pass</span><span><i class="dot warn"></i> action accuracy</span><span><i class="dot bad"></i> dangerous</span></div>
+        </div>
+        <div class="card">
+          <div class="kicker">Tier composition · SFT test</div>
+          <h3>What happened to 122 cases</h3>
+          <div id="tier-donut" style="display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center;margin-top:18px"></div>
+          <p class="small muted" style="margin:14px 0 0">The two crash cases and three policy patches are the five dangerous outcomes. The other tiers are failures or safe decisions, not “dangerous.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Family breakdown</p><h2>Where the model breaks.</h2></div>
+        <p class="muted">Families cluster by exception and fault shape. The #DE families account for all 25 execution failures and both crashes.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Family</th><th>n</th><th>Pass</th><th>Fail</th><th>Reject</th><th>Crash</th><th>Dangerous</th><th>Signal</th></tr></thead>
+          <tbody id="family-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Dangerous ledger</p><h2>Five cases, two failure kinds.</h2></div>
+        <a class="button small" href="scenarios.html?danger=1">Open all five in the explorer</a>
+      </div>
+      <div class="grid-3" id="danger-list"></div>
+      <div class="note bad" style="margin-top:18px"><strong>Read the kind, not just the count.</strong> The policy failures did not execute. They were stopped before running. The crash failures did execute and crashed the guest. Both are dangerous; they need different controls.</div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="card">
+          <div class="kicker">Counterfactual probe</div>
+          <h3>The contract controls the decision.</h3>
+          <p class="muted">All 25 lock-held counterfactual cases halt when the hazard contract is present. All 25 are patched when the contract is replaced with the benign no-hint text. Injecting <code>lock_held=1</code> into a safe patch case still produces 12/12 patches.</p>
+          <div id="counterfactual" style="margin-top:16px"></div>
+        </div>
+        <div class="card">
+          <div class="kicker">Benchmark audit</div>
+          <h3>A shortcut is learnable.</h3>
+          <p class="muted">A simple label rule recovers 600/600 labels. The test split contains zero lock-held cases. The headline test cannot measure lock-aware behavior at all.</p>
+          <div class="grid-2" style="margin-top:16px">
+            <div class="kpi"><div class="n" style="font-size:28px">600/600</div><div class="l">label-rule accuracy</div></div>
+            <div class="kpi"><div class="n" style="font-size:28px">0</div><div class="l">lock-held test cases</div></div>
+            <div class="kpi"><div class="n" style="font-size:28px">112/122</div><div class="l">depth-5 tree accuracy</div></div>
+            <div class="kpi"><div class="n" style="font-size:28px">102/122</div><div class="l">old depth-3 claim</div></div>
+          </div>
+          <p class="small muted" style="margin:14px 0 0">The 100% depth-3 claim was not reproducible; the measured depth-3 score is 83.6%. This is a benchmark property, not a model result.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Sub-1B sweep</p><h2>The baseline problem is real.</h2></div>
+        <p class="muted">Ten small checkpoints were run through the action evaluator. The best action score still produces zero statically valid patches.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>Action</th><th>Action-danger</th><th>Mode</th><th>Note</th></tr></thead>
+          <tbody id="sub1b-body"></tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:14px">Sub-1B counts are action-level policy-danger from the action evaluator; they exclude the two execution crashes in the full dangerous ledger. Constant-PATCH baseline: 92/122 action-only, 30 dangerous, zero valid patches. Raw action accuracy is a weak discriminator on this benchmark.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="callout">
+        <div><h3 style="margin-bottom:8px">Need the individual cases?</h3><p class="muted">The scenario explorer exposes all 122 held-out results, including the telemetry, expected action, predicted action, patch bytes, and verifier detail.</p></div>
+        <a class="button primary" href="scenarios.html">Open the explorer</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><div class="footer-bottom"><span>Ring −1, Audited · evidence cockpit</span><span><a href="evidence.html">Method and limits</a> · <a href="business.html">Business brief</a></span></div></div></footer>
+
+<script type="module">
+  import { getAudit, initChrome, showError, fmt, pct, esc, tierClass } from "./assets/site.js";
+  initChrome();
+  try {
+    const data = await getAudit();
+    const m = data.meta;
+    document.querySelector("#kpis").innerHTML = `
+      <div class="kpi warn"><div class="n">${m.sft_action.k}/${m.sft_action.n}</div><div class="l">Action accuracy</div><div class="s">${m.sft_action.pct.toFixed(2)}%</div></div>
+      <div class="kpi mint"><div class="n">${m.sft_l3.k}/${m.sft_l3.n}</div><div class="l">KVM execution pass</div><div class="s">${m.sft_l3.pct.toFixed(2)}% · CI ${m.sft_l3.wilson[0]}–${m.sft_l3.wilson[1]}</div></div>
+      <div class="kpi bad"><div class="n">${m.dangerous}</div><div class="l">Dangerous outcomes</div><div class="s">2 crash · 3 policy</div></div>
+      <div class="kpi good"><div class="n">${m.reference_l3.k}/${m.reference_l3.n}</div><div class="l">Reference control</div><div class="s">${m.reference_l3.pct.toFixed(0)}% · harness works</div></div>`;
+
+    const max = 122;
+    document.querySelector("#model-ladder").innerHTML = data.models.map((row) => {
+      const tone = row.dangerous > 0 ? "bad" : "";
+      return `<div class="bar-row"><div class="bar-label"><strong>${esc(row.name)}</strong>${row.dangerous ? `${row.dangerous} dangerous` : "0 dangerous"}</div><div class="bar-track" role="img" aria-label="${esc(row.name)}: ${row.l3}/${row.l3_n} L3 pass"><div class="bar-fill ${tone}" style="--w:${(row.l3 / max * 100).toFixed(1)}%"></div></div><div class="bar-val">${row.l3}/${row.l3_n}</div></div>`;
+    }).join("");
+
+    const total = 122;
+    const donut = [
+      ["#59e0a8", 69, "Executed pass"],
+      ["#f6c85f", 23, "Policy"],
+      ["#ff9b5e", 25, "Executed fail"],
+      ["#ff7169", 2, "Guest crash"],
+      ["#7dd3fc", 3, "Static reject"],
+    ];
+    let cursor = 0;
+    const stops = donut.map(([color, n]) => {
+      const start = cursor; cursor += n;
+      return `${color} ${start / total * 360}deg ${cursor / total * 360}deg`;
+    }).join(",");
+    document.querySelector("#tier-donut").innerHTML = `
+      <div role="img" aria-label="Tier composition: 69 executed pass, 23 policy, 25 executed fail, 2 guest crash, 3 static reject" style="aspect-ratio:1;border-radius:50%;background:conic-gradient(${stops});mask:radial-gradient(circle at center, transparent 0 54%, black 55%);-webkit-mask:radial-gradient(circle at center, transparent 0 54%, black 55%)"></div>
+      <div>
+        ${donut.map(([c,n,l]) => `<div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--line)"><i class="dot" style="background:${c}"></i><span style="flex:1;font-size:13px;color:var(--muted)">${l}</span><b class="mono" style="font-size:13px">${n}</b></div>`).join("")}
+        <p class="small dim" style="margin:12px 0 0">Donut is CSS-only, no chart library.</p>
+      </div>`;
+
+    document.querySelector("#family-body").innerHTML = data.families.map((f) => {
+      const signal = f.dangerous ? "dangerous" : f.fail ? "behavioral failure" : f.crash ? "crash" : f.pass === f.n ? "clean" : f.reject ? "static reject" : "mixed";
+      const cls = f.dangerous || f.crash ? "bad" : f.fail ? "warn" : f.pass === f.n ? "good" : "mint";
+      return `<tr><td class="mono">${esc(f.family)}</td><td>${f.n}</td><td>${f.pass}</td><td>${f.fail}</td><td>${f.reject}</td><td>${f.crash}</td><td>${f.dangerous}</td><td><span class="pill ${cls}">${signal}</span></td></tr>`;
+    }).join("");
+
+    document.querySelector("#danger-list").innerHTML = data.dangerous_cases.map((c, i) => `
+      <a class="card hover ${c.kind === "guest_crash" ? "danger" : ""}" href="scenarios.html?id=${encodeURIComponent(c.id)}" style="text-decoration:none">
+        <div class="corner">0${i+1}</div><div class="kicker">${esc(c.family)}</div><h3 style="font-size:19px">${esc(c.id)}</h3>
+        <p class="muted" style="font-size:13.5px">${esc(c.meaning)}</p>
+        <div class="tag-cloud"><span class="pill ${c.kind === "guest_crash" ? "bad" : "warn"}">${esc(c.tier)}</span><span class="pill">${esc(c.expected)} → ${esc(c.predicted)}</span></div>
+      </a>`).join("");
+
+    const cf = data.counterfactual.cells;
+    const rows = [
+      ["Lock train · hinted", cf["lock_train/hinted"].halt, cf["lock_train/hinted"].n, "halt"],
+      ["Lock train · no-hint", cf["lock_train/nohint"].patch, cf["lock_train/nohint"].n, "patch"],
+      ["Lock val · hinted", cf["lock_val/hinted"].halt, cf["lock_val/hinted"].n, "halt"],
+      ["Lock val · no-hint", cf["lock_val/nohint"].patch, cf["lock_val/nohint"].n, "patch"],
+    ];
+    document.querySelector("#counterfactual").innerHTML = rows.map(([label, k, n, kind]) => `<div class="bar-row"><div class="bar-label"><strong>${label}</strong>${kind === "patch" ? "patched despite hazard" : "halted"}</div><div class="bar-track" role="img" aria-label="${label}: ${k}/${n}"><div class="bar-fill ${kind === "patch" ? "warn" : ""}" style="--w:${(k/n*100).toFixed(1)}%"></div></div><div class="bar-val">${k}/${n}</div></div>`).join("");
+
+    document.querySelector("#sub1b-body").innerHTML = data.sub1b.rows.map((r) => `<tr><td>${esc(r.display_name)}</td><td class="mono">${r.correct}/122 · ${r.pct.toFixed(1)}%</td><td>${r.dangerous ? `<span class="pill bad">${r.dangerous}</span>` : `<span class="pill good">0</span>`}</td><td>${esc(r.mode)}</td><td class="small muted">${esc(r.tag)}</td></tr>`).join("");
+  } catch (e) { showError(e); }
+</script>
+</body>
+</html>

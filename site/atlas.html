@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#05080b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Atlas — Ring −1, Audited</title>
+<meta name="description" content="A correlated 3D map of the fault interception, model decision, policy gate, and KVM execution path.">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+<style>
+  .atlas-layout { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(300px,.55fr); gap:16px; align-items:stretch; }
+  .atlas-stage { position:relative; min-height:560px; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:radial-gradient(800px 460px at 50% 28%,#0d1b26 0%,#060b10 68%); }
+  .atlas-stage canvas { display:block; width:100%; height:100%; }
+  .atlas-overlay { position:absolute; inset:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; padding:16px; }
+  .atlas-overlay .chip { align-self:flex-start; background:rgba(6,9,13,.72); border:1px solid var(--line); border-radius:999px; padding:6px 10px; color:var(--mint); font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; backdrop-filter:blur(8px); }
+  .atlas-controls { display:flex; gap:8px; align-self:flex-end; pointer-events:auto; flex-wrap:wrap; }
+  .atlas-controls button { background:rgba(6,9,13,.72); border:1px solid var(--line); color:var(--muted); border-radius:9px; padding:8px 10px; font-size:11px; backdrop-filter:blur(8px); }
+  .atlas-controls button:hover { color:var(--ink); border-color:var(--mint); }
+  .atlas-side { display:flex; flex-direction:column; gap:12px; }
+  .stage-list { display:grid; gap:7px; }
+  .stage-list button { text-align:left; display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:start; background:rgba(13,21,30,.7); border:1px solid var(--line); border-radius:11px; color:var(--muted); padding:10px 11px; }
+  .stage-list button:hover { border-color:var(--line-bright); }
+  .stage-list button[aria-current="true"] { border-color:var(--mint); background:rgba(94,234,212,.06); color:var(--ink); }
+  .stage-list .idx { width:24px; height:24px; border-radius:7px; background:rgba(94,234,212,.09); color:var(--mint); display:grid; place-items:center; font-family:var(--mono); font-size:10px; }
+  .stage-list b { display:block; font-size:12.5px; }
+  .stage-list span { display:block; color:var(--dim); font-size:10.5px; margin-top:2px; }
+  .atlas-info { flex:1; }
+  .atlas-info .n { font-family:var(--mono); font-size:38px; letter-spacing:-.05em; line-height:1; color:var(--lime); }
+  .atlas-fallback { display:none; padding:20px; border:1px dashed var(--line-bright); border-radius:14px; color:var(--muted); }
+  .atlas-fallback.show { display:block; }
+  @media (max-width: 900px) { .atlas-layout { grid-template-columns:1fr; } .atlas-stage { min-height:430px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">R−1</span> Ring −1, Audited</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="index.html">Overview</a><a href="dashboard.html">Dashboard</a><a href="scenarios.html">Cases</a><a href="verifier.html">Verifier</a><a href="atlas.html">3D Atlas</a><a href="game.html">Game</a><a href="academy.html">Academy</a><a href="business.html">Business</a><a href="evidence.html">Evidence</a>
+      <span class="nav-cta"><a href="../preview.html">Live demo</a></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">3D Atlas · correlated with the audit</p>
+      <h1>One fault. Five gates. No magic.</h1>
+      <p class="lead">The scene is not decorative. Each stage maps to a real part of the audited path, and the numbers in the side panel come from the held-out test split. Select a stage, or click a node in 3D.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap atlas-layout">
+      <div class="atlas-stage" id="atlas-stage">
+        <canvas id="atlas-canvas" aria-hidden="true"></canvas>
+        <div class="atlas-overlay">
+          <div class="chip" id="atlas-chip">Interactive · drag to orbit</div>
+          <div class="atlas-controls">
+            <button id="atlas-pause" type="button">Pause flow</button>
+            <button id="atlas-reset" type="button">Reset view</button>
+            <button id="atlas-motion" type="button">Reduce motion</button>
+          </div>
+        </div>
+        <div class="atlas-fallback" id="atlas-fallback" role="status">
+          <strong>3D is unavailable in this browser.</strong> The stages and numbers below are the complete information equivalent. The audit does not depend on WebGL.
+        </div>
+      </div>
+      <aside class="atlas-side">
+        <div class="card atlas-info" id="atlas-info" aria-live="polite"></div>
+        <div class="stage-list" id="stage-list" role="list" aria-label="Verification stages"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap grid-2">
+      <div class="note"><strong>Why this shape?</strong> The model is not the system. The system is the fault, the interception, the decision, the policy gate, the execution gate, and the human owner. The 3D path shows where each control can stop a bad patch.</div>
+      <div class="note warn"><strong>What the scene does not show:</strong> a live kernel, a real hypervisor call, or your patch executing. The browser is a presentation layer; the execution evidence is in the committed results.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><div class="footer-bottom"><span>Ring −1, Audited · 3D atlas</span><span><a href="game.html">Next: play Fault Runner</a></span></div></div></footer>
+
+<script type="module" src="assets/atlas.js"></script>
+</body>
+</html>

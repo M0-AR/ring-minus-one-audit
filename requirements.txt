@@ -1,0 +1,12 @@
+capstone==5.0.6
+requests==2.32.3
+transformers==5.15.1
+tokenizers==0.22.2
+huggingface-hub==1.20.1
+numpy==2.2.6
+scipy==1.13.1
+scikit-learn==1.9.0
+matplotlib==3.8.4
+jinja2==3.1.6
+PyYAML==6.0.3
+pytest==8.3.4
