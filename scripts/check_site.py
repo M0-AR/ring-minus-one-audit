@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = [ROOT / "preview.html", ROOT / "index.html"] + sorted((ROOT / "site").glob("*.html"))
+PAGES = [ROOT / "index.html", ROOT / "preview.html", ROOT / "tour.html"] + sorted((ROOT / "site").glob("*.html"))
 SKIP_SCHEMES = {"http", "https", "mailto", "data", "about", "javascript"}
 
 

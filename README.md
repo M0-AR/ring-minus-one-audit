@@ -2,7 +2,7 @@
 
 **A 75 KB hypervisor promised autonomous kernel repair. We executed the patches.**
 
-[**Live site**](https://m0-ar.github.io/ring-minus-one-audit/preview.html) · [Business brief](docs/BUSINESS-BRIEF.md) · [Method](docs/METHOD.md) · [Full report](REPORT-A-Z.md) · [Evidence](site/evidence.html) · [What is inside](#what-is-inside)
+[**Live site**](https://m0-ar.github.io/ring-minus-one-audit/site/index.html) · [Tabbed demo](https://m0-ar.github.io/ring-minus-one-audit/tour.html) · [Business brief](docs/BUSINESS-BRIEF.md) · [Method](docs/METHOD.md) · [Full report](REPORT-A-Z.md) · [Evidence](site/evidence.html) · [What is inside](#what-is-inside)
 
 <sub>Independent audit of <code>alesha-pro/llm.asm</code> @ <code>4329d9d</code> · MIT · audit date 2026-12-10</sub>
 
@@ -124,7 +124,7 @@ cd ring-minus-one-audit
 python3 -m http.server 8765
 ```
 
-Open `http://127.0.0.1:8765/`. The root `index.html` redirects to `preview.html`, the tabbed shell. Every screen also opens directly, e.g. `site/dashboard.html`. No install, no build step, no external services.
+Open `http://127.0.0.1:8765/`. The root `index.html` redirects straight to the overview, `site/index.html`. Every screen also opens directly, e.g. `site/dashboard.html`. The optional tabbed shell is at `tour.html`. No install, no build step, no external services.
 
 ## Publish with GitHub Pages
 
@@ -136,7 +136,7 @@ The repository is already a static site. From a fork or your own copy:
 4. Select branch **`main`** and folder **`/ (root)`**, then **Save**.
 5. Wait for the Pages build; the site appears at `https://<user>.github.io/<repo>/`.
 
-The root `index.html` redirects to `preview.html`, and all asset and page links are relative. No workflow file, framework, or build command is required. For link previews, set **Settings → General → Social preview** to [`docs/social-preview.png`](docs/social-preview.png).
+The root `index.html` and `preview.html` redirect straight to the overview, and all asset and page links are relative. The tabbed shell is at `tour.html`. No workflow file, framework, or build command is required. For link previews, set **Settings → General → Social preview** to [`docs/social-preview.png`](docs/social-preview.png).
 
 ## Quickstart: reproduce the numbers
 
@@ -529,7 +529,8 @@ Image builds require registry access. On the audit host Docker Hub metadata over
 ## 8. Repository layout
 
 ```
-index.html, preview.html  static showcase shell and tabbed demo
+index.html, preview.html  redirect straight to site/index.html
+tour.html                 optional tabbed demo shell
 site/                     nine-screen static site, data, posters, vendored Three.js
 config/                   pinned study configuration
 r1audit/                  audit, evaluation, counterfactual, oracle, report code

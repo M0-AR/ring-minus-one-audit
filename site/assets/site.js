@@ -57,7 +57,7 @@ export function initChrome() {
   const page = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".nav-links a[href]").forEach((a) => {
     const href = a.getAttribute("href");
-    if (href === page || (page === "preview.html" && href === "index.html")) {
+    if (href === page) {
       a.setAttribute("aria-current", "page");
     }
   });
